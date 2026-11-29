@@ -1,5 +1,5 @@
-import { loadData, groupScenes, isMature, officialUrl, pageLabel } from "./data.js";
-import { h, portrait, officialLink, characterLink, searchUrl, sceneItem, pageItem, showError, addBackToTop } from "./ui.js";
+import { loadData, isMature, officialUrl, pageLabel } from "./data.js";
+import { h, portrait, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js";
 
 addBackToTop();
 
@@ -42,6 +42,7 @@ function render(data, profile) {
   const results = h("div");
   const heading = h("h2");
   const viewSelect = h("select", { onchange: () => renderResults() },
+    h("option", { value: "thumbs", selected: true }, "Thumbs"),
     h("option", { value: "pages" }, "Pages"),
     h("option", { value: "scenes" }, "Scenes"));
   const matureOnly = h("input", { type: "checkbox", onchange: () => renderResults() });
@@ -49,7 +50,22 @@ function render(data, profile) {
     h("option", { value: "" }, "All chapters"),
     chapters.map((c) => h("option", { value: c.id }, c.title)));
 
+  // Filters live in the URL (same names as the search page) so a refresh or shared link keeps them
+  const qs = new URLSearchParams(location.search);
+  if (["thumbs", "pages", "scenes"].includes(qs.get("view"))) viewSelect.value = qs.get("view");
+  if (chapters.some((c) => c.id === qs.get("ch"))) chapterSelect.value = qs.get("ch");
+  matureOnly.checked = maturePages.length > 0 && qs.get("mature") === "1";
+
+  function syncUrl() {
+    const next = new URLSearchParams({ c: profile.slug });
+    if (chapterSelect.value) next.set("ch", chapterSelect.value);
+    if (viewSelect.value !== "thumbs") next.set("view", viewSelect.value);
+    if (matureOnly.checked) next.set("mature", "1");
+    history.replaceState(null, "", `?${next}`);
+  }
+
   function renderResults() {
+    syncUrl();
     const shown = (matureOnly.checked ? maturePages : pages)
       .filter((p) => !chapterSelect.value || p.chapter === chapterSelect.value);
     const count = `${shown.length} page${shown.length === 1 ? "" : "s"}`;
@@ -64,10 +80,7 @@ function render(data, profile) {
       .map(({ chapter, pages }) =>
         h("section", { class: "result-group" },
           h("h3", {}, chapter.title),
-          h("ul", { class: "result-list" },
-            viewSelect.value === "pages"
-              ? pages.map((p) => pageItem(data, p))
-              : groupScenes(pages).map((s) => sceneItem(data, s))))));
+          resultList(data, pages, viewSelect.value))));
   }
   renderResults();
 

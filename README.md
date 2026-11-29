@@ -25,8 +25,11 @@ Then open http://localhost:8000.
 | `data/pages.json` | Which characters are on which page. **This is the source of truth.** |
 | `data/characters.json` | Character profiles: name, role, bio, portrait. |
 | `images/characters/` | Portrait crops (400×400 JPEG). |
+| `images/thumbs/` | Pixelated page thumbnails, one PNG per page. |
+| `data/thumbs.json` | Which pages have a thumbnail. Written by `make_thumbs.py`. |
 | `scripts/check_data.py` | Data validator. |
 | `scripts/csv_to_json.py` | Converts a spreadsheet export into `pages.json`. |
+| `scripts/make_thumbs.py` | Makes the page thumbnails from a local copy of the comic. |
 
 ## Editing the data
 
@@ -67,6 +70,26 @@ Portraits are square crops from SFW panels. The `portraitSource` field in `chara
 sips -c <size> <size> --cropOffset <y> <x> page.jpg --out images/characters/name.jpg
 sips -Z 400 images/characters/name.jpg
 ```
+
+## Page thumbnails
+
+The Thumbs view shows a tiny pixelated version of each page, so readers can tell pages apart without seeing any detail. Each thumbnail is the page averaged down to a 30-block-wide grid of colors and saved at that size, about 3KB, and the browser scales it up with hard pixel edges. 18+ and regular pages get the same treatment.
+
+They're made from a local folder of the comic's pages, named `Alfie_NNNN_<slug>.jpg`. Every page in `pages.json` needs a matching image there. You'll also need [ImageMagick](https://imagemagick.org/) (`magick`).
+
+```sh
+python3 scripts/make_thumbs.py /path/to/comic/pages
+```
+
+This makes a thumbnail for any page that doesn't have one yet and rewrites `data/thumbs.json`. Pages listed there get a thumbnail on the site; the rest show an empty box. Run it again after adding pages to `pages.json`.
+
+Options:
+
+- `--force` remakes every thumbnail, for example after changing the look.
+- `--character <name>` only does pages with that character. Repeat it for more than one.
+- `--out <dir>` writes somewhere other than `images/thumbs/`.
+
+To change how much detail shows, edit `BLOCKS` at the top of the script (more blocks means more detail), then run it with `--force`.
 
 ## License
 

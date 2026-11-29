@@ -1,5 +1,5 @@
 import { loadData, filterPages, groupScenes, castOf } from "./data.js";
-import { h, sceneItem, pageItem, showError, addBackToTop } from "./ui.js";
+import { h, resultList, showError, addBackToTop } from "./ui.js";
 
 addBackToTop();
 
@@ -14,7 +14,7 @@ function readParams() {
     match: qs.get("match") === "any" ? "any" : "all",
     chapter: qs.get("ch") ?? "",
     matureOnly: qs.get("mature") === "1",
-    view: qs.get("view") ?? "pages",
+    view: qs.get("view") ?? "thumbs",
   };
 }
 
@@ -86,10 +86,7 @@ function render(data, f) {
   results.replaceChildren(...byChapter.map(({ chapter, pages }) =>
     h("section", { class: "result-group" },
       h("h3", {}, chapter.title),
-      h("ul", { class: "result-list" },
-        f.view === "scenes"
-          ? groupScenes(pages).map((s) => sceneItem(data, s))
-          : pages.map((p) => pageItem(data, p))))));
+      resultList(data, pages, f.view))));
 }
 
 loadData().then((data) => {

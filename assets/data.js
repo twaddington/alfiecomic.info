@@ -22,12 +22,17 @@ async function fetchJson(path) {
 let cache;
 
 export function loadData() {
-  cache ??= Promise.all([fetchJson("data/pages.json"), fetchJson("data/characters.json")])
-    .then(([pageData, profiles]) => buildIndex(pageData, profiles));
+  cache ??= Promise.all([
+    fetchJson("data/pages.json"),
+    fetchJson("data/characters.json"),
+    fetchJson("data/thumbs.json").catch(() => []),
+  ]).then(([pageData, profiles, thumbs]) => buildIndex(pageData, profiles, thumbs));
   return cache;
 }
 
-function buildIndex(pageData, profiles) {
+function buildIndex(pageData, profiles, thumbs) {
+  const hasThumb = new Set(thumbs);
+  for (const page of pageData.pages) if (hasThumb.has(page.slug)) page.thumb = true;
   const chapters = pageData.chapters.map((c) => ({ ...c, pages: [] }));
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
 

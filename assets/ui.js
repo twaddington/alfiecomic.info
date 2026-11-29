@@ -1,4 +1,4 @@
-import { officialUrl, pageLabel, castOf } from "./data.js";
+import { officialUrl, pageLabel, castOf, groupScenes } from "./data.js";
 
 // Tiny DOM builder: h("a", {href: "#"}, "text", childNode)
 export function h(tag, attrs = {}, ...children) {
@@ -68,28 +68,56 @@ export function characterGrid(data) {
   return h("div", { class: "character-grid" }, profiles.map((p) => characterCard(data, p)));
 }
 
+function badges(pages, mature) {
+  return [
+    pages.every((p) => !p.color) ? h("span", { class: "badge muted", title: "Black and white" }, "B&W") : null,
+    mature ? h("span", { class: "badge", title: mature }, "18+") : null,
+  ];
+}
+
 // One scene: link to its first page, the page range, and who is in it
-export function sceneItem(data, scene) {
+function sceneItem(data, scene) {
   const first = scene.pages[0];
   const last = scene.pages.at(-1);
   const range = scene.pages.length > 1 ? `${pageLabel(first)} – ${pageLabel(last)}` : pageLabel(first);
+  const count = `${scene.pages.length} page${scene.pages.length > 1 ? "s" : ""}`;
   return h("li", { class: "scene" },
-    officialLink(first, range),
-    h("span", { class: "meta" }, ` · ${scene.pages.length} page${scene.pages.length > 1 ? "s" : ""} · `),
-    castList(data, castOf(scene.pages)),
-    scene.pages.every((p) => !p.color) ? h("span", { class: "badge muted", title: "Black and white scene" }, "B&W") : null,
-    scene.pages.some((p) => p.mature) ? h("span", { class: "badge", title: "18+ content" }, "18+") : null,
-  );
+    h("span", {},
+      officialLink(first, range),
+      h("span", { class: "meta" }, ` · ${count} · `),
+      castList(data, castOf(scene.pages)),
+      badges(scene.pages, scene.pages.some((p) => p.mature) && "18+ content")));
 }
 
-export function pageItem(data, page) {
+function pageItem(data, page) {
   return h("li", { class: "page" },
-    officialLink(page),
-    h("span", { class: "meta" }, " · "),
-    castList(data, page.characters),
-    page.color ? null : h("span", { class: "badge muted", title: "Black and white page" }, "B&W"),
-    page.mature ? h("span", { class: "badge", title: `18+: ${page.mature.join(", ")}` }, "18+") : null,
-  );
+    h("span", {},
+      officialLink(page),
+      h("span", { class: "meta" }, " · "),
+      castList(data, page.characters),
+      badges([page], page.mature && `18+: ${page.mature.join(", ")}`)));
+}
+
+// A page as a pixelated thumbnail with its label and tags, then the cast, underneath, or a plain box if it doesn't have one yet
+function thumbCard(data, page) {
+  // No B&W tag here, the thumbnail already shows it
+  const tags = page.mature ? [h("span", { class: "badge", title: `18+: ${page.mature.join(", ")}` }, "18+")] : [];
+  return h("li", { class: "thumb-card" },
+    page.thumb
+      ? h("a", { class: "thumb-frame", href: officialUrl(page.slug), target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" },
+          h("img", { class: "thumb", src: `images/thumbs/${page.slug}.png`, alt: "", loading: "lazy", width: 120, height: 180 }))
+      : h("span", { class: "thumb-frame placeholder" }),
+    h("span", { class: "label" }, officialLink(page), tags.length ? h("span", { class: "tags" }, tags) : null),
+    h("span", { class: "cast" }, castList(data, page.characters)));
+}
+
+// A chapter's worth of results in the chosen view: thumbs, pages or scenes
+export function resultList(data, pages, view) {
+  if (view === "thumbs") return h("ul", { class: "result-list thumbs" }, pages.map((p) => thumbCard(data, p)));
+  return h("ul", { class: "result-list" },
+    view === "scenes"
+      ? groupScenes(pages).map((s) => sceneItem(data, s))
+      : pages.map((p) => pageItem(data, p)));
 }
 
 export function chapterCard(data, chapter) {
