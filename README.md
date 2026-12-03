@@ -26,7 +26,6 @@ Then open http://localhost:8000.
 | `data/characters.json` | Character profiles. |
 | `data/scenes.json` | Scene summaries shown in the Scenes view. |
 | `images/characters/` | Portraits, 400×400 JPEG and WebP. |
-| `images/banners/` | Home page banners, one picked at random on each visit. |
 | `images/thumbs/` | Page thumbnails, PNG and WebP. |
 | `scripts/check_data.py` | Data validator. |
 | `scripts/make_thumbs.py` | Makes page thumbnails from a local copy of the comic. |
