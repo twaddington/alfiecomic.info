@@ -2,9 +2,9 @@
   {
     "slug": "alfie",
     "name": "Alfie",
-    "fullName": "Alphanea \"Alfie\" Tolman",
+    "fullName": "Alfanea \"Alfie\" Tolman",
     "role": "Protagonist",
-    "bio": "A young havlin and the comic's title character. The story follows Alfie and her mother Vera, whose relationship InCase described as the guiding thread of the whole comic. Restless at home, Alfie eventually sets out with a merchant caravan.",
+    "bio": "The comic's titular character, a young havlin who leaves her home village of Pickering to travel with a merchant caravan, sending her mother Vera chasing after her.",
     "portrait": "images/characters/alfie.jpg",
     "portraitSource": "p-1201"
   },
@@ -13,7 +13,7 @@
     "name": "Vera",
     "fullName": "Vera Tolman (née Brooker)",
     "role": "Alfie's mother",
-    "bio": "Alfie's mother, raised in Pickering. As a girl she learned to read from a traveling storyteller and set her mind on making an honest living with her wits, unlike the rest of her family. Later in the story she slowly forms a romance with Cillian.",
+    "bio": "Alfie's mother, raised in Pickering. As a girl she learned to read from a traveling storyteller and set her mind on making an honest living with her wits, unlike the rest of her family.",
     "portrait": "images/characters/vera.jpg",
     "portraitSource": "p-1182"
   },
@@ -22,7 +22,7 @@
     "name": "Marco",
     "fullName": "Marco Holt",
     "role": "Caravan swordsman",
-    "bio": "Son of Allesandro Holt. As a boy he struggled with letters (\"they jump\"), and his tutors gave up on him. He's usually found with Lydia, and the two are prone to rough play-fights.",
+    "bio": "Son of Allesandro Holt. As a boy he struggled with letters, and his tutors gave up on him. He and Lydia are prone to rough play-fights.",
     "portrait": "images/characters/marco.jpg",
     "portraitSource": "p-1156"
   },
@@ -31,7 +31,7 @@
     "name": "Lydia",
     "fullName": "Lydia",
     "role": "Caravan guard",
-    "bio": "Grew up in Osore, far to the north, where her family raised glass beetles. She refused an arranged marriage to the landlord's son, left home, and came to Lyone, where she heard you can be whoever you want. She's usually found with Marco.",
+    "bio": "A human caravan guard who grew up in Osore, far to the north, where her family raised glass beetles. She refused an arranged marriage to the landlord's son, left home, and came to Lyone, where she heard you can be whoever you want.",
     "portrait": "images/characters/lydia.jpg",
     "portraitSource": "p-1156"
   },
@@ -39,8 +39,8 @@
     "slug": "ailduin",
     "name": "Ailduin",
     "fullName": "Ailduin",
-    "role": "Elf diplomat",
-    "bio": "A blond elf who deals with the horned forest tribes and knows Vera personally. On his first appearance, Vera couldn't work out his gender.",
+    "role": "Caravan leader",
+    "bio": "An effeminate elf who leads the caravan. A shrewd businessman, he brokers deals between the elves, the tribes and the human kingdoms, and he's rarely above pulling strings behind the scenes to get his way.",
     "portrait": "images/characters/ailduin.jpg",
     "portraitSource": "p-1230"
   },
@@ -49,7 +49,7 @@
     "name": "Ozge",
     "fullName": "Ozge",
     "role": "Vock'Khari warrior",
-    "bio": "A horned warrior of the Syn tribe. When her tribe chose never to make peace with the Kingdoms, Ozge, who never fit in there, left to join the coalition of tribes willing to cooperate with humans. Her dynamic with Alfie is more romantic than Alfie would like to admit.",
+    "bio": "A horned warrior of the Syn tribe who never fit in there. When her tribe vowed never to make peace with the Kingdoms, she left to join the tribes willing to work with humans.",
     "portrait": "images/characters/ozge.jpg",
     "portraitSource": "p-1098"
   },
@@ -58,26 +58,26 @@
     "name": "Cillian",
     "fullName": "Cillian",
     "role": "Vera's guide",
-    "bio": "Left his home city of Basilia as a young man and spent years traveling alone. Later in life he slowly forms a romance with Vera.",
+    "bio": "A gruff traveler who left his home city of Basilia as a young man and spent years on the road alone. Vera hires him as her guide when she sets out after Alfie.",
     "portrait": "images/characters/cillian.jpg",
     "portraitSource": "epilogue-29"
   },
-  {"slug": "melly", "name": "Melly", "fullName": "Melly", "role": "Alfie's best friend", "bio": "Alfie's blonde friend from Pickering, who has never cared what the village thinks of her. Her fling with a human man gets her publicly shamed, and her friendship with Alfie runs deeper than either expects.", "portrait": "images/characters/melly.jpg", "portraitSource": "epilogue-22"},
-  {"slug": "hana", "name": "Hana", "fullName": "Hana", "role": "Caravan member", "bio": "A prim, freckled havlin girl who works alongside Alfie in the human caravan and is quick to judge others for their morals. She turns out to have secrets of her own, starting with Grasha, and she and Alfie go from rivals to uneasy friends.", "portrait": "images/characters/hana.jpg", "portraitSource": "p-884"},
-  {"slug": "eamas", "name": "Eamas", "fullName": "Eamas", "role": "Ailduin's bodyguard", "bio": "An elf who travels with Ailduin as his bodyguard. He's often close by when Ailduin has company, and he ends up joining in more than once.", "portrait": "images/characters/eamas.jpg", "portraitSource": "p-976"},
-  {"slug": "derik", "name": "Derik", "fullName": "Derik", "role": "Vera's husband", "bio": "Vera's husband and Alfie's father, a quiet man in Pickering. He takes the news of Vera's affair far better than she expects, and he has his own reasons for not judging her.", "portrait": "images/characters/derik.jpg", "portraitSource": "p-449"},
-  {"slug": "goat", "name": "Goat", "fullName": "Goat", "role": "Vera's morkhor", "bio": "Vera's stubborn morkhor, a goat-like beast who carries her packs on the road to find Alfie and has a habit of wandering off.", "portrait": "images/characters/goat.jpg", "portraitSource": "p-703"},
-  {"slug": "grasha", "name": "Grasha", "fullName": "Grasha", "role": "Green man", "bio": "One of the green men who join the caravan at the Redfort. He's big, blunt and kinder than he looks, and he's been seeing someone in the caravan in secret.", "portrait": "images/characters/grasha.jpg", "portraitSource": "p-1222"},
-  {"slug": "nadia", "name": "Nadia", "fullName": "Nadia", "role": "Cillian's first love", "bio": "The girl Cillian loved growing up in Basilia, the city by the sea. She followed her mother Nadine into the brothel, and their paths split when he left the city.", "portrait": "images/characters/nadia.jpg", "portraitSource": "p-918"},
-  {"slug": "nadine", "name": "Nadine", "fullName": "Nadine", "role": "Basilia courtesan", "bio": "Nadia's mother, who worked at a brothel in Basilia when Cillian was young.", "portrait": "images/characters/nadine.jpg", "portraitSource": "p-897"},
-  {"slug": "barmaid", "name": "Barmaid", "fullName": "Barmaid", "role": "Tavern barmaid", "bio": "A red-haired barmaid at the roadside tavern where Vera goes looking for a guide.", "portrait": "images/characters/barmaid.jpg", "portraitSource": "p-495"},
+  {"slug": "melly", "name": "Melly", "fullName": "Melly", "role": "Alfie's best friend", "bio": "Alfie's best friend from Pickering, who has never cared what the village thinks of her. Her fling with a human man gets her publicly shamed, and her friendship with Alfie runs deeper than either expects.", "portrait": "images/characters/melly.jpg", "portraitSource": "epilogue-22"},
+  {"slug": "hana", "name": "Hana", "fullName": "Hana", "role": "Caravan member", "bio": "A prim, freckled girl who works alongside Alfie in the human caravan and is quick to judge others for their morals. She turns out to have secrets of her own, and she and Alfie go from rivals to uneasy friends.", "portrait": "images/characters/hana.jpg", "portraitSource": "p-884"},
+  {"slug": "eamas", "name": "Eamas", "fullName": "Eamas", "role": "Ailduin's bodyguard", "bio": "An elf who travels with Ailduin as his bodyguard. He's often close by when Ailduin has company.", "portrait": "images/characters/eamas.jpg", "portraitSource": "p-976"},
+  {"slug": "derik", "name": "Derik", "fullName": "Derik", "role": "Vera's husband", "bio": "Vera's husband and Alfie's father, a quiet, easygoing man in Pickering.", "portrait": "images/characters/derik.jpg", "portraitSource": "p-449"},
+  {"slug": "goat", "name": "Goat", "fullName": "Goat", "role": "Vera's morkhor", "bio": "Vera's stubborn morkhor, a goat-like beast with a habit of wandering off.", "portrait": "images/characters/goat.jpg", "portraitSource": "p-703"},
+  {"slug": "grasha", "name": "Grasha", "fullName": "Grasha", "role": "Green man", "bio": "One of the green men who join the caravan at the Redfort. He's big, blunt and kinder than he looks.", "portrait": "images/characters/grasha.jpg", "portraitSource": "p-1222"},
+  {"slug": "nadia", "name": "Nadia", "fullName": "Nadia", "role": "Cillian's first love", "bio": "The girl Cillian loved growing up in Basilia, the city by the sea. Their paths split when he left the city.", "portrait": "images/characters/nadia.jpg", "portraitSource": "p-918"},
+  {"slug": "nadine", "name": "Nadine", "fullName": "Nadine", "role": "Basilia courtesan", "bio": "Nadia's mother, a courtesan in Basilia.", "portrait": "images/characters/nadine.jpg", "portraitSource": "p-897"},
+  {"slug": "barmaid", "name": "Barmaid", "fullName": "Barmaid", "role": "Tavern barmaid", "bio": "A barmaid at the roadside tavern where Vera goes looking for a guide.", "portrait": "images/characters/barmaid.jpg", "portraitSource": "p-495"},
   {"slug": "tallfie", "name": "Tallfie", "fullName": "Tallfie", "role": "Actress", "bio": "A tall actress who portrays Alfie in the play about the caravan.", "portrait": "images/characters/tallfie.jpg", "portraitSource": "p-980"},
   {
     "slug": "rug",
     "name": "Rug",
     "fullName": "Rug",
     "role": "Goblin of Lucernel",
-    "bio": "A red-haired goblin from Lucernel who first crosses paths with Alfie by stealing from her. The two end up friends and partners in crime among the goblins, and Rug is still in Alfie's life in the epilogue.",
+    "bio": "A red-haired goblin from Lucernel. She and Alfie end up friends and partners in crime among the goblins.",
     "portrait": "images/characters/rug.jpg",
     "portraitSource": "p-1164"
   },
@@ -86,7 +86,7 @@
     "name": "Gigi",
     "fullName": "Gigi",
     "role": "Goblin of Lucernel",
-    "bio": "One of Rug's goblin friends, recognizable by her black hair worn in buns.",
+    "bio": "One of Rug's goblin friends in Lucernel.",
     "portrait": "images/characters/gigi.jpg",
     "portraitSource": "p-1115"
   },
@@ -95,7 +95,7 @@
     "name": "Gunder",
     "fullName": "Gunder",
     "role": "Goblin elder",
-    "bio": "A goblin elder in a pointed witch's hat who calls herself the master of trade. She bickers constantly with Rug.",
+    "bio": "A goblin elder who calls herself the master of trade. She bickers constantly with Rug.",
     "portrait": "images/characters/gunder.jpg",
     "portraitSource": "p-1164"
   },
@@ -113,7 +113,7 @@
     "name": "Bullman",
     "fullName": "Bullman",
     "role": "\"Big boy\"",
-    "bio": "A big horned man in Lucernel who joins in with Gigi.",
+    "bio": "A big horned man in Lucernel.",
     "portrait": "images/characters/bullman.jpg",
     "portraitSource": "p-1128"
   },
@@ -122,7 +122,7 @@
     "name": "Rhonda",
     "fullName": "Rhonda",
     "role": "Caravan gossip",
-    "bio": "A young woman travelling with the human caravan, usually in a red vest with the caravan's blue brooch. She's always first to spot a scandal.",
+    "bio": "A young woman travelling with the human caravan who's always first to spot a scandal.",
     "portrait": "images/characters/rhonda.jpg",
     "portraitSource": "p-1213"
   },
@@ -131,7 +131,7 @@
     "name": "Darby",
     "fullName": "Amanda Darby",
     "role": "Caravan member",
-    "bio": "A stern older woman in the human caravan who leads the shaming of Alfie as a harlot, and later clashes with her in Lyone.",
+    "bio": "A stern older woman in the human caravan who's quick to call out anyone she thinks is indecent.",
     "portrait": "images/characters/darby.jpg",
     "portraitSource": "p-950"
   }
