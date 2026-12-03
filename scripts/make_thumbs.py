@@ -4,8 +4,8 @@
 Each page is averaged down to a tiny grid of colored blocks and saved at that
 size, so the files never hold real page detail. The site scales them up with hard
 pixel edges for a mosaic look. The same treatment is used for every page.
-Also writes data/thumbs.json, the list of pages that have a thumbnail, which the
-site reads to decide where to show them. Needs ImageMagick (`magick`).
+Each thumbnail is saved as a PNG and a
+smaller WebP; browsers that support WebP get that one. Needs ImageMagick (`magick`).
 """
 import argparse
 import json
@@ -40,7 +40,8 @@ def main():
     made = skipped = 0
     for page in pages:
         out = args.out / f"{page['slug']}.png"
-        if out.exists() and not args.force:
+        webp = out.with_suffix(".webp")
+        if out.exists() and webp.exists() and not args.force:
             skipped += 1
             continue
         src = files.get(page["slug"])
@@ -48,10 +49,10 @@ def main():
             print(f"no archive image for {page['slug']}", file=sys.stderr)
             continue
         subprocess.run(["magick", str(src), "-scale", f"{BLOCKS}x", "-strip", str(out)], check=True)
+        # Sharp YUV keeps neighboring blocks from bleeding color into each other
+        subprocess.run(["magick", str(out), "-quality", "90", "-define", "webp:use-sharp-yuv=true", str(webp)], check=True)
         made += 1
-    have = sorted(f.stem for f in args.out.glob("*.png"))
-    (ROOT / "data" / "thumbs.json").write_text(json.dumps(have, indent=0) + "\n")
-    print(f"{made} made, {skipped} already existed -> {args.out} ({len(have)} listed in data/thumbs.json)")
+    print(f"{made} made, {skipped} already existed -> {args.out}")
 
 
 if __name__ == "__main__":

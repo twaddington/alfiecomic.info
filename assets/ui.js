@@ -101,15 +101,15 @@ function pageItem(data, page) {
       badges([page], Boolean(page.mature))));
 }
 
-// A page as a pixelated thumbnail with its label and tags, then the cast, underneath, or a plain box if it doesn't have one yet
+// A page as a pixelated thumbnail with its label and tags, then the cast, underneath
 function thumbCard(data, page) {
   // No B&W tag here, the thumbnail already shows it
   const tags = page.mature ? [h("span", { class: "badge", title: "18+" }, "18+")] : [];
   return h("li", { class: "thumb-card" },
-    page.thumb
-      ? h("a", { class: "thumb-frame", href: officialUrl(page.slug), target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" },
-          h("img", { class: "thumb", src: `images/thumbs/${page.slug}.png`, alt: "", loading: "lazy", width: 120, height: 180 }))
-      : h("span", { class: "thumb-frame placeholder" }),
+    h("a", { class: "thumb-frame", href: officialUrl(page.slug), target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" },
+      h("picture", {},
+        h("source", { srcset: `images/thumbs/${page.slug}.webp`, type: "image/webp" }),
+        h("img", { class: "thumb", src: `images/thumbs/${page.slug}.png`, alt: "", loading: "lazy", width: 120, height: 180 }))),
     h("span", { class: "label" }, officialLink(page), tags.length ? h("span", { class: "tags" }, tags) : null),
     h("span", { class: "cast" }, castList(data, page.characters)));
 }

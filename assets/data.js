@@ -25,15 +25,12 @@ export function loadData() {
   cache ??= Promise.all([
     fetchJson("data/pages.json"),
     fetchJson("data/characters.json"),
-    fetchJson("data/thumbs.json").catch(() => []),
     fetchJson("data/scenes.json").catch(() => []),
-  ]).then(([pageData, profiles, thumbs, scenes]) => buildIndex(pageData, profiles, thumbs, scenes));
+  ]).then(([pageData, profiles, scenes]) => buildIndex(pageData, profiles, scenes));
   return cache;
 }
 
-function buildIndex(pageData, profiles, thumbs, scenes) {
-  const hasThumb = new Set(thumbs);
-  for (const page of pageData.pages) if (hasThumb.has(page.slug)) page.thumb = true;
+function buildIndex(pageData, profiles, scenes) {
 
   // Each scene runs from its start page up to the next scene's start in the same chapter, so extras
   // mixed in between pages don't cut a chapter's scene short

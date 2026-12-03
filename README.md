@@ -27,7 +27,6 @@ Then open http://localhost:8000.
 | `data/pages.json` | Chapters and the characters on each page. **This is the source of truth.** |
 | `data/characters.json` | Character profiles. |
 | `data/scenes.json` | Scene summaries shown in the Scenes view. |
-| `data/thumbs.json` | Pages that have a thumbnail. Written by `make_thumbs.py`. |
 | `images/characters/` | Portraits, 400×400 JPEG and WebP. |
 | `images/thumbs/` | Page thumbnails, one PNG per page. |
 | `scripts/check_data.py` | Data validator. |
@@ -99,7 +98,7 @@ They're made from a local folder of the comic's pages named `Alfie_NNNN_<slug>.j
 python3 scripts/make_thumbs.py /path/to/comic/pages
 ```
 
-This makes a thumbnail for any page that doesn't have one yet and rewrites `data/thumbs.json`.
+This makes a PNG and a WebP thumbnail for any page that doesn't have them yet. Every page needs one, since the site assumes they exist.
 
 - `--force` remakes every thumbnail.
 - `--character <name>` only does pages with that character. Repeat it for more than one.
