@@ -153,6 +153,8 @@ select {
   cursor: pointer;
 }
 
+/* Skip layout and paint for chapters that are off screen. auto remembers each one's real height once it's been seen */
+.result-group { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 .result-group h3 { margin: 24px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
 .result-list { list-style: none; padding: 0; margin: 0; }
 .result-list > li { padding: 6px 0; display: flex; align-items: center; gap: 12px; }
@@ -194,7 +196,7 @@ select {
   object-position: 50% 30%;
   border-radius: var(--radius);
 }
-.banner figcaption { margin-top: 4px; font-size: 0.75rem; color: var(--muted); text-align: right; }
+.banner figcaption { margin-top: 4px; padding: 0 var(--radius); font-size: 0.75rem; color: var(--muted); text-align: right; }
 
 .hero { padding: 8px 0 16px; }
 .hero p { max-width: 65ch; font-size: 1.05rem; }

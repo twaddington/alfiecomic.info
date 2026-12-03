@@ -34,11 +34,28 @@
   <main class="wrap">
     <figure class="banner">
       <picture>
-        <source srcset="images/banner.webp" type="image/webp">
-        <img src="images/banner.jpg" alt="Alfie writing in her journal at a table by a tall window" width="1000" height="384">
+        <source type="image/webp">
+        <img alt="" width="1000" height="384">
       </picture>
-      <figcaption>Art by InCase &middot; <a href="https://buttsmithy.com/archives/comic/epilogue-33" target="_blank" rel="noopener">Epilogue 33</a></figcaption>
+      <figcaption>Art by InCase &middot; <a target="_blank" rel="noopener"></a></figcaption>
     </figure>
+    <script>
+      // Pick a random banner before the browser starts fetching one
+      (() => {
+        const banners = [
+          ["epilogue-33", "Epilogue 33", "Alfie writing in her journal at a table by a tall window"],
+          ["p-494", "p.494", "Alfie walking through the caravan's camp past wagons and horses"],
+          ["p-503-2", "p.503-2", "Vera and Cillian looking down over a lakeside town toward the mountains"],
+          ["p-932", "p.932", "Cillian walking a hillside path above a white seaside city"],
+          ["epilogue-1", "Epilogue 1", "A timber-framed inn hung with bunting in an autumn town"],
+        ];
+        const [slug, label, alt] = banners[Math.floor(Math.random() * banners.length)];
+        const figure = document.currentScript.previousElementSibling;
+        figure.querySelector("source").srcset = `images/banners/${slug}.webp`;
+        Object.assign(figure.querySelector("img"), { src: `images/banners/${slug}.jpg`, alt });
+        Object.assign(figure.querySelector("figcaption a"), { href: `https://buttsmithy.com/archives/comic/${slug}`, textContent: label });
+      })();
+    </script>
     <section class="hero">
       <h1>Alfiecomic.info</h1>
       <p>Alfie is a fantasy webcomic by InCase that ran from 2014 to 2025.
