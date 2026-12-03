@@ -1,8 +1,8 @@
 # alfiecomic.info
 
-Alfiecomic.info is an unofficial fan site for the webcomic [Alfie](https://buttsmithy.com/) by InCase. Look up characters and find the chapters, pages and scenes they appear in. Every result links to the page on buttsmithy.com.
+Alfiecomic.info is an unofficial fan site for [Alfie](https://buttsmithy.com/), a fantasy webcomic by InCase that ran from 2014 to 2025. Look up characters and find the chapters, pages and scenes they appear in.
 
-The site hosts no comic pages. The only images are SFW character portraits and pixelated page thumbnails.
+The site hosts no comic pages. The only images are a few banner panels, SFW character portraits and pixelated page thumbnails.
 
 It's plain HTML, CSS and vanilla JS with no build step or dependencies.
 
@@ -28,7 +28,8 @@ Then open http://localhost:8000.
 | `data/characters.json` | Character profiles. |
 | `data/scenes.json` | Scene summaries shown in the Scenes view. |
 | `images/characters/` | Portraits, 400×400 JPEG and WebP. |
-| `images/thumbs/` | Page thumbnails, one PNG per page. |
+| `images/banners/` | Home page banners, one picked at random on each visit. |
+| `images/thumbs/` | Page thumbnails, PNG and WebP. |
 | `scripts/check_data.py` | Data validator. |
 | `scripts/make_thumbs.py` | Makes page thumbnails from a local copy of the comic. |
 
