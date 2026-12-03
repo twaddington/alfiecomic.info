@@ -119,7 +119,7 @@ loadData().then((data) => {
   const slug = new URLSearchParams(location.search).get("c")?.toLowerCase();
   const profile = data.profileBySlug.get(slug);
   if (!profile) {
-    root.replaceChildren(h("p", {}, "Character not found. ", h("a", { href: "index.html#characters" }, "See all characters.")));
+    root.replaceChildren(h("p", {}, "Character not found. ", h("a", { href: "./#characters" }, "See all characters.")));
     return;
   }
   render(data, profile);
