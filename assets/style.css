@@ -27,20 +27,17 @@ h1, h2, h3 { line-height: 1.2; }
 
 /* Header */
 .site-header { border-bottom: 1px solid var(--border); background: var(--surface); }
-.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; padding-block: 12px; }
-.site-header .brand { display: flex; flex-direction: column; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px 18px; padding-block: 12px; }
+.site-header .brand { display: flex; flex-direction: column; min-width: 0; }
 .site-header .logo { font-weight: 700; font-size: 1.2rem; line-height: 1.2; color: var(--text); text-decoration: none; }
-.site-header .tagline { font-size: 0.8rem; color: var(--muted); }
+.site-header .tagline { margin-top: 2px; font-size: 0.8rem; line-height: 1.25; color: var(--muted); text-wrap: balance; }
 .site-header .tagline a { color: inherit; }
 .site-header nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
 .site-header .nav-cta { color: var(--accent); background: var(--accent-soft); font-weight: 600; padding: 2px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; }
 .site-header .nav-cta:hover { background: var(--accent); color: var(--surface); }
 
-/* On phones the nav gets its own row under the title and the button fills the rest of it */
-@media (max-width: 600px) {
-  .site-header nav { flex-basis: 100%; }
-  .site-header .nav-cta { flex-grow: 1; text-align: center; padding-block: 4px; }
-}
+/* Keep the nav on the title's row. On phones the tagline wraps instead */
+.site-header nav { margin-left: auto; flex-shrink: 0; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--accent); }
 
