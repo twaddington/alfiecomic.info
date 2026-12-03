@@ -49,7 +49,10 @@ export function castList(data, names) {
 
 export function portrait(profile, size = "") {
   if (profile.portrait) {
-    return h("img", { class: `portrait ${size}`, src: profile.portrait, alt: profile.name, loading: "lazy" });
+    // WebP next to each JPEG, with the JPEG as the fallback
+    return h("picture", {},
+      h("source", { srcset: profile.portrait.replace(/\.jpe?g$/, ".webp"), type: "image/webp" }),
+      h("img", { class: `portrait ${size}`, src: profile.portrait, alt: profile.name, loading: "lazy", width: 400, height: 400 }));
   }
   return h("div", { class: `portrait placeholder ${size}`, "aria-hidden": "true" }, profile.name[0]);
 }

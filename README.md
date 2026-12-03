@@ -28,7 +28,7 @@ Then open http://localhost:8000.
 | `data/characters.json` | Character profiles. |
 | `data/scenes.json` | Scene summaries shown in the Scenes view. |
 | `data/thumbs.json` | Pages that have a thumbnail. Written by `make_thumbs.py`. |
-| `images/characters/` | Portraits, 400×400 JPEG. |
+| `images/characters/` | Portraits, 400×400 JPEG and WebP. |
 | `images/thumbs/` | Page thumbnails, one PNG per page. |
 | `scripts/check_data.py` | Data validator. |
 | `scripts/make_thumbs.py` | Makes page thumbnails from a local copy of the comic. |
@@ -84,7 +84,10 @@ To make one with ImageMagick:
 
 ```sh
 magick page.jpg -crop <size>x<size>+<x>+<y> +repage -resize 400x400 -quality 88 images/characters/<slug>.jpg
+magick images/characters/<slug>.jpg -quality 80 -define webp:method=6 images/characters/<slug>.webp
 ```
+
+Browsers that support WebP get the `.webp`, the rest fall back to the `.jpg`, so every portrait needs both.
 
 ## Page thumbnails
 
