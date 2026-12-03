@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sanity-check data/pages.json and data/characters.json. Optionally compare slugs against the scraper's archive.txt."""
+"""Sanity-check data/pages.json, data/characters.json and data/scenes.json. Optionally compare slugs against the scraper's archive.txt."""
 
 import argparse
 import json
@@ -19,7 +19,7 @@ def load_archive_slugs(path):
     return slugs
 
 
-def check(data, characters, archive):
+def check(data, characters, scenes, archive):
     problems = []
 
     def report(msg):
@@ -50,14 +50,26 @@ def check(data, characters, archive):
             report(f"index {i}: no slug (won't link to buttsmithy.com)")
         if not page["characters"]:
             report(f"index {i}: no characters tagged")
-        extra = set(page.get("mature", [])) - set(page["characters"])
-        if extra:
-            report(f"index {i}: mature lists {sorted(extra)} who aren't in characters")
+        if page.get("mature", True) is not True:
+            report(f"index {i}: mature should be true or left out, not {page['mature']!r}")
         names.update(page["characters"])
 
     for slug, indexes in slug_indexes.items():
         if len(indexes) > 1:
             report(f"slug {slug}: used at page indexes {indexes}")
+
+    first_index = {}
+    for page in data["pages"]:
+        first_index.setdefault(page["slug"], page["index"])
+    last = 0
+    for scene in scenes:
+        i = first_index.get(scene["start"])
+        if i is None:
+            report(f"scene {scene['start']}: no page with that slug")
+        elif i < last:
+            report(f"scene {scene['start']}: out of reading order")
+        else:
+            last = i
 
     profiled = {c["name"] for c in characters}
     for name in sorted(names - profiled):
@@ -90,6 +102,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", type=Path, nargs="?", default=ROOT / "data" / "pages.json")
     parser.add_argument("--characters", type=Path, default=ROOT / "data" / "characters.json")
+    parser.add_argument("--scenes", type=Path, default=ROOT / "data" / "scenes.json")
     parser.add_argument("--archive", type=Path, help="archive.txt from the scraper")
     args = parser.parse_args()
 
@@ -97,9 +110,10 @@ def main():
     characters = []
     if args.characters.is_file():
         characters = json.loads(args.characters.read_text(encoding="utf-8"))
+    scenes = json.loads(args.scenes.read_text(encoding="utf-8")) if args.scenes.is_file() else []
     archive = load_archive_slugs(args.archive) if args.archive else None
 
-    problems = check(data, characters, archive)
+    problems = check(data, characters, scenes, archive)
     for p in problems:
         print(p)
     print(f"{len(problems)} problem(s), {len(data['pages'])} pages checked")

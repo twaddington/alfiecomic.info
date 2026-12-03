@@ -28,9 +28,9 @@ export function characterUrl(profile) {
   return `character.html?c=${encodeURIComponent(profile.slug)}`;
 }
 
-export function officialLink(page, text = pageLabel(page)) {
+export function officialLink(page, text = pageLabel(page), className = null) {
   if (!page.slug) return h("span", { class: "unlinked", title: "No matching page on buttsmithy.com" }, text);
-  return h("a", { href: officialUrl(page.slug), target: "_blank", rel: "noopener" }, text);
+  return h("a", { class: className, href: officialUrl(page.slug), target: "_blank", rel: "noopener" }, text);
 }
 
 export function characterLink(data, name) {
@@ -71,22 +71,26 @@ export function characterGrid(data) {
 function badges(pages, mature) {
   return [
     pages.every((p) => !p.color) ? h("span", { class: "badge muted", title: "Black and white" }, "B&W") : null,
-    mature ? h("span", { class: "badge", title: mature }, "18+") : null,
+    mature ? h("span", { class: "badge", title: "18+" }, "18+") : null,
   ];
 }
 
-// One scene: link to its first page, the page range, and who is in it
-function sceneItem(data, scene) {
+export function draftBadge() {
+  return h("span", { class: "draft", title: "Fan-written and not yet reviewed" }, "draft");
+}
+
+// One scene: link to its first page, how many pages, who is in it, and what happens
+function sceneItem(data, scene, showSummary) {
   const first = scene.pages[0];
-  const last = scene.pages.at(-1);
-  const range = scene.pages.length > 1 ? `${pageLabel(first)} – ${pageLabel(last)}` : pageLabel(first);
   const count = `${scene.pages.length} page${scene.pages.length > 1 ? "s" : ""}`;
+  const about = showSummary && first.scene?.summary;
   return h("li", { class: "scene" },
     h("span", {},
-      officialLink(first, range),
+      officialLink(first),
       h("span", { class: "meta" }, ` · ${count} · `),
-      castList(data, castOf(scene.pages)),
-      badges(scene.pages, scene.pages.some((p) => p.mature) && "18+ content")));
+      castList(data, castOf(data, scene.pages)),
+      badges(scene.pages, scene.pages.some((p) => p.mature))),
+    about ? h("span", { class: "summary" }, about, first.scene.draft ? draftBadge() : null) : null);
 }
 
 function pageItem(data, page) {
@@ -95,13 +99,13 @@ function pageItem(data, page) {
       officialLink(page),
       h("span", { class: "meta" }, " · "),
       castList(data, page.characters),
-      badges([page], page.mature && `18+: ${page.mature.join(", ")}`)));
+      badges([page], Boolean(page.mature))));
 }
 
 // A page as a pixelated thumbnail with its label and tags, then the cast, underneath, or a plain box if it doesn't have one yet
 function thumbCard(data, page) {
   // No B&W tag here, the thumbnail already shows it
-  const tags = page.mature ? [h("span", { class: "badge", title: `18+: ${page.mature.join(", ")}` }, "18+")] : [];
+  const tags = page.mature ? [h("span", { class: "badge", title: "18+" }, "18+")] : [];
   return h("li", { class: "thumb-card" },
     page.thumb
       ? h("a", { class: "thumb-frame", href: officialUrl(page.slug), target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" },
@@ -116,7 +120,8 @@ export function resultList(data, pages, view) {
   if (view === "thumbs") return h("ul", { class: "result-list thumbs" }, pages.map((p) => thumbCard(data, p)));
   return h("ul", { class: "result-list" },
     view === "scenes"
-      ? groupScenes(pages).map((s) => sceneItem(data, s))
+      // A character stepping out mid-scene splits it, so only describe the first part
+      ? groupScenes(pages).map((s, i, all) => sceneItem(data, s, s.pages[0].scene !== all[i - 1]?.pages[0].scene))
       : pages.map((p) => pageItem(data, p)));
 }
 
@@ -129,12 +134,12 @@ export function chapterCard(data, chapter) {
     h("h3", {}, chapter.title),
     h("p", { class: "meta" },
       `${pages.length} page${pages.length === 1 ? "" : "s"}`,
-      hasMature ? h("span", { class: "badge", title: "18+ content" }, "18+") : null),
-    h("p", {}, h("strong", {}, "Cast: "), castList(data, castOf(pages))),
+      hasMature ? h("span", { class: "badge", title: "18+" }, "18+") : null),
+    chapter.summary ? h("p", { class: "summary" }, chapter.summary, chapter.draft ? draftBadge() : null) : null,
+    h("p", {}, h("strong", {}, "Cast: "), castList(data, castOf(data, pages))),
     h("p", { class: "actions" },
-      h("a", { href: searchUrl({ ch: chapter.id }) }, "Advanced search"),
-      hasMature ? h("a", { href: searchUrl({ ch: chapter.id, mature: "1" }) }, "18+ only") : null,
-      officialLink(first, "Read on buttsmithy.com ↗")),
+      h("a", { class: "button small", href: searchUrl({ ch: chapter.id }) }, "Search chapter"),
+      officialLink(first, "Read now ↗", "pill small")),
   );
 }
 

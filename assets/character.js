@@ -1,5 +1,5 @@
-import { loadData, isMature, officialUrl, pageLabel } from "./data.js";
-import { h, portrait, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js";
+import { loadData, officialUrl, pageLabel } from "./data.js";
+import { h, portrait, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop, draftBadge } from "./ui.js";
 
 addBackToTop();
 
@@ -18,7 +18,7 @@ function coStars(pages, name) {
 function render(data, profile) {
   const name = profile.name;
   const pages = data.pagesByCharacter.get(name) ?? [];
-  const maturePages = pages.filter((p) => isMature(p, name));
+  const maturePages = pages.filter((p) => p.mature);
   const chapterIds = new Set(pages.map((p) => p.chapter));
   const chapters = data.chapters.filter((c) => chapterIds.has(c.id));
   const firstPage = pages[0];
@@ -97,11 +97,11 @@ function render(data, profile) {
       h("div", {},
         h("h1", {}, profile.fullName || name),
         h("p", { class: "role" }, [profile.role, `${pages.length} page${pages.length === 1 ? "" : "s"}`].filter(Boolean).join(" · ")),
-        h("p", { class: "actions" }, h("a", { class: "button", href: searchUrl({ c: name }) }, "Advanced search")),
+        h("p", { class: "actions" }, h("a", { class: "button", href: searchUrl({ c: name }) }, "Search pages")),
       ),
     ),
     profile.bio
-      ? h("p", { class: "bio" }, profile.bio, profile.draft ? h("span", { class: "draft", title: "Fan-written and not yet reviewed" }, "draft") : null)
+      ? h("p", { class: "bio" }, profile.bio, profile.draft ? draftBadge() : null)
       : h("p", { class: "bio empty" }, "No bio yet."),
     stats,
     pages.length ? h("div", { class: "section-head" },

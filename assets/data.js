@@ -26,13 +26,24 @@ export function loadData() {
     fetchJson("data/pages.json"),
     fetchJson("data/characters.json"),
     fetchJson("data/thumbs.json").catch(() => []),
-  ]).then(([pageData, profiles, thumbs]) => buildIndex(pageData, profiles, thumbs));
+    fetchJson("data/scenes.json").catch(() => []),
+  ]).then(([pageData, profiles, thumbs, scenes]) => buildIndex(pageData, profiles, thumbs, scenes));
   return cache;
 }
 
-function buildIndex(pageData, profiles, thumbs) {
+function buildIndex(pageData, profiles, thumbs, scenes) {
   const hasThumb = new Set(thumbs);
   for (const page of pageData.pages) if (hasThumb.has(page.slug)) page.thumb = true;
+
+  // Each scene runs from its start page up to the next scene's start in the same chapter, so extras
+  // mixed in between pages don't cut a chapter's scene short
+  const sceneByStart = new Map(scenes.map((s) => [s.start, s]));
+  const current = new Map();
+  for (const page of pageData.pages) {
+    if (sceneByStart.has(page.slug)) current.set(page.chapter, sceneByStart.get(page.slug));
+    page.scene = current.get(page.chapter);
+  }
+
   const chapters = pageData.chapters.map((c) => ({ ...c, pages: [] }));
   const chapterById = new Map(chapters.map((c) => [c.id, c]));
 
@@ -49,6 +60,10 @@ function buildIndex(pageData, profiles, thumbs) {
   const characterNames = [...pagesByCharacter.keys()]
     .sort((a, b) => pagesByCharacter.get(b).length - pagesByCharacter.get(a).length);
 
+  // List every page's cast in that same order, whatever order it was tagged in
+  const rank = new Map(characterNames.map((n, i) => [n, i]));
+  for (const page of pageData.pages) page.characters.sort((a, b) => rank.get(a) - rank.get(b));
+
   const profileByName = new Map(profiles.map((p) => [p.name, p]));
   const profileBySlug = new Map(profiles.map((p) => [p.slug, p]));
 
@@ -64,10 +79,6 @@ function buildIndex(pageData, profiles, thumbs) {
   };
 }
 
-export function isMature(page, name) {
-  return page.mature?.includes(name) ?? false;
-}
-
 // filters: {characters: [], match: "all" | "any", chapter: "", matureOnly: bool}
 export function filterPages(pages, filters) {
   const names = filters.characters;
@@ -76,23 +87,19 @@ export function filterPages(pages, filters) {
   return pages.filter((page) => {
     if (filters.chapter && page.chapter !== filters.chapter) return false;
 
-    if (filters.matureOnly) {
-      if (!page.mature) return false;
-      if (names.length && !names[test]((n) => isMature(page, n))) return false;
-    } else if (names.length && !names[test]((n) => page.characters.includes(n))) {
-      return false;
-    }
+    if (filters.matureOnly && !page.mature) return false;
+    if (names.length && !names[test]((n) => page.characters.includes(n))) return false;
     return true;
   });
 }
 
-// Merge runs of back-to-back pages (same chapter) into scenes
+// Merge runs of back-to-back pages (same chapter and scene) into scenes
 export function groupScenes(pages) {
   const scenes = [];
   let current;
   for (const page of pages) {
     const prev = current?.pages.at(-1);
-    if (prev && page.index === prev.index + 1 && page.chapter === prev.chapter) {
+    if (prev && page.index === prev.index + 1 && page.chapter === prev.chapter && page.scene === prev.scene) {
       current.pages.push(page);
     } else {
       current = { chapter: page.chapter, pages: [page] };
@@ -102,10 +109,8 @@ export function groupScenes(pages) {
   return scenes;
 }
 
-export function castOf(pages) {
-  const counts = new Map();
-  for (const page of pages) {
-    for (const name of page.characters) counts.set(name, (counts.get(name) ?? 0) + 1);
-  }
-  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([name]) => name);
+// Everyone in these pages, in the same order as the character grid
+export function castOf(data, pages) {
+  const names = new Set(pages.flatMap((p) => p.characters));
+  return data.characterNames.filter((n) => names.has(n));
 }

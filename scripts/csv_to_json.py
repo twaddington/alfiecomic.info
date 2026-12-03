@@ -43,7 +43,6 @@ def convert(rows):
             "slug": slug,
             "color": row["Color"].strip().lower() == "y",
             "characters": [],
-            "mature": [],
         })
         if page["slug"] != slug or page["chapter"] != row["Chapter"].strip():
             sys.exit(f"Page index {index} has conflicting slug or chapter values")
@@ -53,13 +52,10 @@ def convert(rows):
             continue
         if name not in page["characters"]:
             page["characters"].append(name)
-        if row["Sex/Nudity"].strip().lower() == "y" and name not in page["mature"]:
-            page["mature"].append(name)
+        if row["Sex/Nudity"].strip().lower() == "y":
+            page["mature"] = True
 
     ordered = [pages[i] for i in sorted(pages)]
-    for page in ordered:
-        if not page["mature"]:
-            del page["mature"]
 
     chapter_ids = sorted({p["chapter"] for p in ordered}, key=chapter_sort_key)
     chapters = [{"id": c, "title": chapter_title(c)} for c in chapter_ids]
@@ -90,9 +86,9 @@ def main():
     args.out.write_text(dump(data), encoding="utf-8")
 
     pairs = sum(len(p["characters"]) for p in data["pages"])
-    flags = sum(len(p.get("mature", [])) for p in data["pages"])
+    flags = sum(1 for p in data["pages"] if p.get("mature"))
     print(f"{len(rows)} rows -> {len(data['pages'])} pages, {pairs} page/character pairs, "
-          f"{flags} 18+ flags, {len(data['chapters'])} chapters -> {args.out}")
+          f"{flags} 18+ pages, {len(data['chapters'])} chapters -> {args.out}")
 
 
 if __name__ == "__main__":

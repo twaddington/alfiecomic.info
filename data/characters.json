@@ -96,7 +96,7 @@
     "role": "Goblin of Lucernel",
     "bio": "One of Rug's goblin friends, recognizable by her black hair worn in buns.",
     "portrait": "images/characters/gigi.jpg",
-    "portraitSource": "p-1197",
+    "portraitSource": "p-1115",
     "draft": true
   },
   {
@@ -127,6 +127,26 @@
     "bio": "A big horned man in Lucernel who joins in with Gigi.",
     "portrait": "images/characters/bullman.jpg",
     "portraitSource": "p-1128",
+    "draft": true
+  },
+  {
+    "slug": "rhonda",
+    "name": "Rhonda",
+    "fullName": "Rhonda",
+    "role": "Minor character",
+    "bio": "A young woman travelling with the human caravan, usually in a red vest with the caravan's blue brooch.",
+    "portrait": "images/characters/rhonda.jpg",
+    "portraitSource": "p-1213",
+    "draft": true
+  },
+  {
+    "slug": "darby",
+    "name": "Darby",
+    "fullName": "Amanda Darby",
+    "role": "Caravan member",
+    "bio": "A stern older woman in the human caravan who leads the shaming of Alfie as a harlot, and later clashes with her in Lyone.",
+    "portrait": "images/characters/darby.jpg",
+    "portraitSource": "p-950",
     "draft": true
   }
 ]

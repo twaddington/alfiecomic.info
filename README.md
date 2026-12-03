@@ -24,6 +24,7 @@ Then open http://localhost:8000.
 | `assets/*.js` | One script per page. |
 | `data/pages.json` | Which characters are on which page. **This is the source of truth.** |
 | `data/characters.json` | Character profiles: name, role, bio, portrait. |
+| `data/scenes.json` | One-line scene descriptions, shown in the Scenes view. |
 | `images/characters/` | Portrait crops (400×400 JPEG). |
 | `images/thumbs/` | Pixelated page thumbnails, one PNG per page. |
 | `data/thumbs.json` | Which pages have a thumbnail. Written by `make_thumbs.py`. |
@@ -36,15 +37,25 @@ Then open http://localhost:8000.
 Each page in `data/pages.json` is one line:
 
 ```json
-{"index": 5, "chapter": "1", "slug": "p5-2", "color": false, "characters": ["Alfie", "Melly"], "mature": ["Alfie", "Melly"]}
+{"index": 5, "chapter": "1", "slug": "p5-2", "color": false, "characters": ["Alfie", "Melly"], "mature": true}
 ```
 
 - `index`: reading order. Extras are mixed in between chapters, so this is what orders everything.
-- `chapter`: must match an `id` in the `chapters` list at the top of the file. Edit `title` there to rename a chapter.
+- `chapter`: must match an `id` in the `chapters` list at the top of the file. Edit `title` there to rename a chapter, and `summary` to change the blurb on its card.
 - `slug`: the official page's URL slug, so the page lives at `https://buttsmithy.com/archives/comic/<slug>`. Use `null` if there isn't one.
 - `color`: `true` for color pages.
 - `characters`: everyone on the page.
-- `mature`: the characters in an 18+ (sex/nudity) scene on this page. Leave it out when there are none. Incidental nudity doesn't count.
+- `mature`: `true` when the page shows sex or nudity. Leave it out otherwise. It applies to the whole page, so every character on it shows up when searching for their 18+ pages.
+
+Scene descriptions live in `data/scenes.json`, one per line in reading order:
+
+```json
+{"start": "p-161", "summary": "Alfie and Marco sleep together for the first time…", "draft": true}
+```
+
+A scene starts at the page with that `start` slug and runs until the next scene starts in the same chapter. The Scenes view splits results at these boundaries and shows the summary under each one.
+
+Chapter summaries, scene descriptions and bios all show a "draft" tag until you set `"draft": false` (or remove it).
 
 To add a character profile, add an entry to `data/characters.json`. `name` must match the name used in `pages.json`, and `slug` is used in the profile URL (`character.html?c=<slug>`). Set `"draft": false` once a bio has been reviewed.
 
@@ -54,7 +65,7 @@ After editing, run the validator. Pass the scraper's `archive.txt` to also check
 python3 scripts/check_data.py --archive /path/to/archive.txt
 ```
 
-If you tag pages in a spreadsheet instead, export it with the columns `Chapter, Page Index, Page, Character, Sex/Nudity, Color` (one row per page and character) and convert it:
+If you tag pages in a spreadsheet instead, export it with the columns `Chapter, Page Index, Page, Character, Sex/Nudity, Color` (one row per page and character) and convert it. A `y` under `Sex/Nudity` on any of a page's rows marks the whole page 18+.
 
 ```sh
 python3 scripts/csv_to_json.py export.csv

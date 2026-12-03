@@ -58,7 +58,7 @@ function buildForm(data, f) {
 // Characters who never appear in the chosen chapter can't be picked
 function updateAvailableCharacters(data) {
   const chapter = data.chapterById.get(form.elements.ch.value);
-  const cast = chapter ? new Set(castOf(chapter.pages)) : null;
+  const cast = chapter ? new Set(castOf(data, chapter.pages)) : null;
   for (const box of form.querySelectorAll('input[name="c"]')) {
     box.disabled = cast ? !cast.has(box.value) : false;
     if (box.disabled) box.checked = false;
