@@ -4,12 +4,12 @@ export function officialUrl(slug) {
   return `${OFFICIAL_SITE}/archives/comic/${encodeURIComponent(slug)}`;
 }
 
-// "p-540" -> "p. 540", "p32-2" -> "p. 32", "merry-alfie-christmas" -> "Merry Alfie Christmas"
+// "p-540" -> "p.540", "p32-2" -> "p.32-2", "merry-alfie-christmas" -> "Merry Alfie Christmas"
 export function pageLabel(page) {
   if (!page.slug) return `Unlinked page #${page.index}`;
-  const numbered = page.slug.match(/^[po]-?(\d+)(-\d+)?$/);
-  if (numbered) return `p. ${numbered[1]}`;
-  if (/^\d+$/.test(page.slug)) return `p. ${page.slug}`;
+  const numbered = page.slug.match(/^[po]-?(\d+(?:-\d+)?)$/);
+  if (numbered) return `p.${numbered[1]}`;
+  if (/^\d+$/.test(page.slug)) return `p.${page.slug}`;
   return page.slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
