@@ -75,10 +75,6 @@ function badges(pages, mature) {
   ];
 }
 
-export function draftBadge() {
-  return h("span", { class: "draft", title: "Fan-written and not yet reviewed" }, "draft");
-}
-
 // One scene: link to its first page, how many pages, who is in it, and what happens
 function sceneItem(data, scene, showSummary) {
   const first = scene.pages[0];
@@ -90,7 +86,7 @@ function sceneItem(data, scene, showSummary) {
       h("span", { class: "meta" }, ` · ${count} · `),
       castList(data, castOf(data, scene.pages)),
       badges(scene.pages, scene.pages.some((p) => p.mature))),
-    about ? h("span", { class: "summary" }, about, first.scene.draft ? draftBadge() : null) : null);
+    about ? h("span", { class: "summary" }, about) : null);
 }
 
 function pageItem(data, page) {
@@ -135,11 +131,11 @@ export function chapterCard(data, chapter) {
     h("p", { class: "meta" },
       `${pages.length} page${pages.length === 1 ? "" : "s"}`,
       hasMature ? h("span", { class: "badge", title: "18+" }, "18+") : null),
-    chapter.summary ? h("p", { class: "summary" }, chapter.summary, chapter.draft ? draftBadge() : null) : null,
+    chapter.summary ? h("p", { class: "summary" }, chapter.summary) : null,
     h("p", {}, h("strong", {}, "Cast: "), castList(data, castOf(data, pages))),
     h("p", { class: "actions" },
       h("a", { class: "button small", href: searchUrl({ ch: chapter.id }) }, "Search chapter"),
-      officialLink(first, "Read now ↗", "pill small")),
+      officialLink(first, "Read chapter ↗", "pill small")),
   );
 }
 

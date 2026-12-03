@@ -50,14 +50,12 @@ Each page in `data/pages.json` is one line:
 Scene descriptions live in `data/scenes.json`, one per line in reading order:
 
 ```json
-{"start": "p-161", "summary": "Alfie and Marco sleep together for the first time…", "draft": true}
+{"start": "p-155", "summary": "Marco shows Alfie his sword, and they sleep together for the first time."}
 ```
 
 A scene starts at the page with that `start` slug and runs until the next scene starts in the same chapter. The Scenes view splits results at these boundaries and shows the summary under each one.
 
-Chapter summaries, scene descriptions and bios all show a "draft" tag until you set `"draft": false` (or remove it).
-
-To add a character profile, add an entry to `data/characters.json`. `name` must match the name used in `pages.json`, and `slug` is used in the profile URL (`character.html?c=<slug>`). Set `"draft": false` once a bio has been reviewed.
+To add a character profile, add an entry to `data/characters.json`. `name` must match the name used in `pages.json`, and `slug` is used in the profile URL (`character.html?c=<slug>`).
 
 After editing, run the validator. Pass the scraper's `archive.txt` to also check slugs against the real comic:
 

@@ -6,8 +6,7 @@
     "role": "Protagonist",
     "bio": "A young havlin and the comic's title character. The story follows Alfie and her mother Vera, whose relationship InCase described as the guiding thread of the whole comic. Restless at home, Alfie eventually sets out with a merchant caravan.",
     "portrait": "images/characters/alfie.jpg",
-    "portraitSource": "p-1201",
-    "draft": true
+    "portraitSource": "p-1201"
   },
   {
     "slug": "vera",
@@ -16,8 +15,7 @@
     "role": "Alfie's mother",
     "bio": "Alfie's mother, raised in Pickering. As a girl she learned to read from a traveling storyteller and set her mind on making an honest living with her wits, unlike the rest of her family. Later in the story she slowly forms a romance with Cillian.",
     "portrait": "images/characters/vera.jpg",
-    "portraitSource": "p-1182",
-    "draft": true
+    "portraitSource": "p-1182"
   },
   {
     "slug": "marco",
@@ -26,8 +24,7 @@
     "role": "Main cast",
     "bio": "Son of Allesandro Holt. As a boy he struggled with letters (\"they jump\"), and his tutors gave up on him. He's usually found with Lydia, and the two are prone to rough play-fights.",
     "portrait": "images/characters/marco.jpg",
-    "portraitSource": "p-1156",
-    "draft": true
+    "portraitSource": "p-1156"
   },
   {
     "slug": "lydia",
@@ -36,8 +33,7 @@
     "role": "Main cast",
     "bio": "Grew up in Osore, far to the north, where her family raised glass beetles. She refused an arranged marriage to the landlord's son, left home, and came to Lyone, where she heard you can be whoever you want. She's usually found with Marco.",
     "portrait": "images/characters/lydia.jpg",
-    "portraitSource": "p-1156",
-    "draft": true
+    "portraitSource": "p-1156"
   },
   {
     "slug": "ailduin",
@@ -46,8 +42,7 @@
     "role": "Elf diplomat",
     "bio": "A blond elf who deals with the horned forest tribes and knows Vera personally. On his first appearance, Vera couldn't work out his gender.",
     "portrait": "images/characters/ailduin.jpg",
-    "portraitSource": "p-1230",
-    "draft": true
+    "portraitSource": "p-1230"
   },
   {
     "slug": "ozge",
@@ -56,8 +51,7 @@
     "role": "Main cast",
     "bio": "A horned warrior of the Syn tribe. When her tribe chose never to make peace with the Kingdoms, Ozge, who never fit in there, left to join the coalition of tribes willing to cooperate with humans. Her dynamic with Alfie is more romantic than Alfie would like to admit.",
     "portrait": "images/characters/ozge.jpg",
-    "portraitSource": "p-1098",
-    "draft": true
+    "portraitSource": "p-1098"
   },
   {
     "slug": "cillian",
@@ -66,19 +60,18 @@
     "role": "Main cast",
     "bio": "Left his home city of Basilia as a young man and spent years traveling alone. Later in life he slowly forms a romance with Vera.",
     "portrait": "images/characters/cillian.jpg",
-    "portraitSource": "epilogue-29",
-    "draft": true
+    "portraitSource": "epilogue-29"
   },
-  {"slug": "melly", "name": "Melly", "fullName": "Melly", "role": "", "bio": "", "portrait": "images/characters/melly.jpg", "portraitSource": "epilogue-22", "draft": true},
-  {"slug": "hana", "name": "Hana", "fullName": "Hana", "role": "", "bio": "", "portrait": "images/characters/hana.jpg", "portraitSource": "p-884", "draft": true},
-  {"slug": "eamas", "name": "Eamas", "fullName": "Eamas", "role": "", "bio": "", "portrait": "images/characters/eamas.jpg", "portraitSource": "p-976", "draft": true},
-  {"slug": "derik", "name": "Derik", "fullName": "Derik", "role": "", "bio": "", "portrait": "images/characters/derik.jpg", "portraitSource": "p-449", "draft": true},
-  {"slug": "goat", "name": "Goat", "fullName": "Goat", "role": "", "bio": "", "portrait": "images/characters/goat.jpg", "portraitSource": "p-703", "draft": true},
-  {"slug": "grasha", "name": "Grasha", "fullName": "Grasha", "role": "", "bio": "", "portrait": "images/characters/grasha.jpg", "portraitSource": "p-1222", "draft": true},
-  {"slug": "nadia", "name": "Nadia", "fullName": "Nadia", "role": "", "bio": "", "portrait": "images/characters/nadia.jpg", "portraitSource": "p-918", "draft": true},
-  {"slug": "nadine", "name": "Nadine", "fullName": "Nadine", "role": "", "bio": "", "portrait": "images/characters/nadine.jpg", "portraitSource": "p-897", "draft": true},
-  {"slug": "barmaid", "name": "Barmaid", "fullName": "Barmaid", "role": "Minor character", "bio": "", "portrait": "images/characters/barmaid.jpg", "portraitSource": "p-495", "draft": true},
-  {"slug": "tallfie", "name": "Tallfie", "fullName": "Tallfie", "role": "Minor character", "bio": "", "portrait": "images/characters/tallfie.jpg", "portraitSource": "p-980", "draft": true},
+  {"slug": "melly", "name": "Melly", "fullName": "Melly", "role": "", "bio": "", "portrait": "images/characters/melly.jpg", "portraitSource": "epilogue-22"},
+  {"slug": "hana", "name": "Hana", "fullName": "Hana", "role": "", "bio": "", "portrait": "images/characters/hana.jpg", "portraitSource": "p-884"},
+  {"slug": "eamas", "name": "Eamas", "fullName": "Eamas", "role": "", "bio": "", "portrait": "images/characters/eamas.jpg", "portraitSource": "p-976"},
+  {"slug": "derik", "name": "Derik", "fullName": "Derik", "role": "", "bio": "", "portrait": "images/characters/derik.jpg", "portraitSource": "p-449"},
+  {"slug": "goat", "name": "Goat", "fullName": "Goat", "role": "", "bio": "", "portrait": "images/characters/goat.jpg", "portraitSource": "p-703"},
+  {"slug": "grasha", "name": "Grasha", "fullName": "Grasha", "role": "", "bio": "", "portrait": "images/characters/grasha.jpg", "portraitSource": "p-1222"},
+  {"slug": "nadia", "name": "Nadia", "fullName": "Nadia", "role": "", "bio": "", "portrait": "images/characters/nadia.jpg", "portraitSource": "p-918"},
+  {"slug": "nadine", "name": "Nadine", "fullName": "Nadine", "role": "", "bio": "", "portrait": "images/characters/nadine.jpg", "portraitSource": "p-897"},
+  {"slug": "barmaid", "name": "Barmaid", "fullName": "Barmaid", "role": "Minor character", "bio": "", "portrait": "images/characters/barmaid.jpg", "portraitSource": "p-495"},
+  {"slug": "tallfie", "name": "Tallfie", "fullName": "Tallfie", "role": "Minor character", "bio": "", "portrait": "images/characters/tallfie.jpg", "portraitSource": "p-980"},
   {
     "slug": "rug",
     "name": "Rug",
@@ -86,8 +79,7 @@
     "role": "Goblin of Lucernel",
     "bio": "A red-haired goblin from Lucernel who first crosses paths with Alfie by stealing from her. The two end up friends and partners in crime among the goblins, and Rug is still in Alfie's life in the epilogue.",
     "portrait": "images/characters/rug.jpg",
-    "portraitSource": "p-1164",
-    "draft": true
+    "portraitSource": "p-1164"
   },
   {
     "slug": "gigi",
@@ -96,8 +88,7 @@
     "role": "Goblin of Lucernel",
     "bio": "One of Rug's goblin friends, recognizable by her black hair worn in buns.",
     "portrait": "images/characters/gigi.jpg",
-    "portraitSource": "p-1115",
-    "draft": true
+    "portraitSource": "p-1115"
   },
   {
     "slug": "gunder",
@@ -106,8 +97,7 @@
     "role": "Goblin elder",
     "bio": "A goblin elder in a pointed witch's hat who calls herself the master of trade. She bickers constantly with Rug.",
     "portrait": "images/characters/gunder.jpg",
-    "portraitSource": "p-1164",
-    "draft": true
+    "portraitSource": "p-1164"
   },
   {
     "slug": "byron",
@@ -116,8 +106,7 @@
     "role": "Minor character",
     "bio": "A horned man Alfie meets in Lucernel while she's going by the name \"Melly\".",
     "portrait": "images/characters/byron.jpg",
-    "portraitSource": "p-1121",
-    "draft": true
+    "portraitSource": "p-1121"
   },
   {
     "slug": "bullman",
@@ -126,8 +115,7 @@
     "role": "Minor character",
     "bio": "A big horned man in Lucernel who joins in with Gigi.",
     "portrait": "images/characters/bullman.jpg",
-    "portraitSource": "p-1128",
-    "draft": true
+    "portraitSource": "p-1128"
   },
   {
     "slug": "rhonda",
@@ -136,8 +124,7 @@
     "role": "Minor character",
     "bio": "A young woman travelling with the human caravan, usually in a red vest with the caravan's blue brooch.",
     "portrait": "images/characters/rhonda.jpg",
-    "portraitSource": "p-1213",
-    "draft": true
+    "portraitSource": "p-1213"
   },
   {
     "slug": "darby",
@@ -146,7 +133,6 @@
     "role": "Caravan member",
     "bio": "A stern older woman in the human caravan who leads the shaming of Alfie as a harlot, and later clashes with her in Lyone.",
     "portrait": "images/characters/darby.jpg",
-    "portraitSource": "p-950",
-    "draft": true
+    "portraitSource": "p-950"
   }
 ]

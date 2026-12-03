@@ -1,5 +1,5 @@
 import { loadData, officialUrl, pageLabel } from "./data.js";
-import { h, portrait, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop, draftBadge } from "./ui.js";
+import { h, portrait, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js";
 
 addBackToTop();
 
@@ -101,7 +101,7 @@ function render(data, profile) {
       ),
     ),
     profile.bio
-      ? h("p", { class: "bio" }, profile.bio, profile.draft ? draftBadge() : null)
+      ? h("p", { class: "bio" }, profile.bio)
       : h("p", { class: "bio empty" }, "No bio yet."),
     stats,
     pages.length ? h("div", { class: "section-head" },
