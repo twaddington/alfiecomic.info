@@ -83,11 +83,12 @@ function sceneItem(data, scene, showSummary) {
   const first = scene.pages[0];
   const count = `${scene.pages.length} page${scene.pages.length > 1 ? "s" : ""}`;
   const about = showSummary && first.scene?.summary;
+  const cast = castOf(data, scene.pages);
   return h("li", { class: "scene" },
     h("span", {},
       officialLink(first),
-      h("span", { class: "meta" }, ` · ${count} · `),
-      castList(data, castOf(data, scene.pages)),
+      h("span", { class: "meta" }, ` · ${count}${cast.length ? " · " : ""}`),
+      castList(data, cast),
       badges(scene.pages, scene.pages.some((p) => p.mature))),
     about ? h("span", { class: "summary" }, about) : null);
 }
@@ -96,7 +97,7 @@ function pageItem(data, page) {
   return h("li", { class: "page" },
     h("span", {},
       officialLink(page),
-      h("span", { class: "meta" }, " · "),
+      page.characters.length ? h("span", { class: "meta" }, " · ") : null,
       castList(data, page.characters),
       badges([page], Boolean(page.mature))));
 }

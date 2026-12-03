@@ -46,7 +46,12 @@ function buildIndex(pageData, profiles, scenes) {
 
   const pagesByCharacter = new Map();
   for (const page of pageData.pages) {
-    chapterById.get(page.chapter)?.pages.push(page);
+    const chapter = chapterById.get(page.chapter);
+    if (chapter) {
+      // Position within the chapter, so extras sitting between two pages don't split a scene
+      page.chapterPos = chapter.pages.length;
+      chapter.pages.push(page);
+    }
     for (const name of page.characters) {
       if (!pagesByCharacter.has(name)) pagesByCharacter.set(name, []);
       pagesByCharacter.get(name).push(page);
@@ -93,13 +98,13 @@ export function filterPages(pages, filters) {
   });
 }
 
-// Merge runs of back-to-back pages (same chapter and scene) into scenes
+// Merge runs of back-to-back pages in the same chapter and scene
 export function groupScenes(pages) {
   const scenes = [];
   let current;
   for (const page of pages) {
     const prev = current?.pages.at(-1);
-    if (prev && page.index === prev.index + 1 && page.chapter === prev.chapter && page.scene === prev.scene) {
+    if (prev && page.chapter === prev.chapter && page.chapterPos === prev.chapterPos + 1 && page.scene === prev.scene) {
       current.pages.push(page);
     } else {
       current = { chapter: page.chapter, pages: [page] };
