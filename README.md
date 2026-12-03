@@ -1,8 +1,6 @@
 # alfiecomic.info
 
-Alfiecomic.info is an unofficial fan site for [Alfie](https://buttsmithy.com/), a fantasy webcomic by InCase that ran from 2014 to 2025. Look up characters and find the chapters, pages and scenes they appear in.
-
-The site hosts no comic pages. The only images are a few banner panels, SFW character portraits and pixelated page thumbnails.
+Alfiecomic.info is an unofficial fan site for [Alfie](https://buttsmithy.com/), a fantasy webcomic by InCase that ran from 2014 to 2025. Search by character, chapter or scene.
 
 It's plain HTML, CSS and vanilla JS with no build step or dependencies.
 
