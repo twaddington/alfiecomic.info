@@ -76,16 +76,19 @@ function buildIndex(pageData, profiles, scenes) {
   };
 }
 
-// filters: {characters: [], match: "all" | "any", chapter: "", matureOnly: bool}
+// filters: {characters: [], match: "all" | "any" | "only", chapter: "", matureOnly: bool}
 export function filterPages(pages, filters) {
   const names = filters.characters;
   const test = filters.match === "any" ? "some" : "every";
+  // "only" means exactly these characters and nobody else
+  const only = filters.match === "only" && names.length;
 
   return pages.filter((page) => {
     if (filters.chapter && page.chapter !== filters.chapter) return false;
 
     if (filters.matureOnly && !page.mature) return false;
     if (names.length && !names[test]((n) => page.characters.includes(n))) return false;
+    if (only && page.characters.length !== names.length) return false;
     return true;
   });
 }

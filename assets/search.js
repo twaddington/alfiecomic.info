@@ -11,7 +11,7 @@ function readParams() {
   const qs = new URLSearchParams(location.search);
   return {
     characters: qs.getAll("c"),
-    match: qs.get("match") === "any" ? "any" : "all",
+    match: ["any", "only"].includes(qs.get("match")) ? qs.get("match") : "all",
     chapter: qs.get("ch") ?? "",
     matureOnly: qs.get("mature") === "1",
     view: qs.get("view") ?? "thumbs",
@@ -32,7 +32,7 @@ function readForm() {
 function writeUrl(f) {
   const qs = new URLSearchParams();
   f.characters.forEach((c) => qs.append("c", c));
-  if (f.match === "any") qs.set("match", "any");
+  if (f.match !== "all") qs.set("match", f.match);
   if (f.chapter) qs.set("ch", f.chapter);
   if (f.matureOnly) qs.set("mature", "1");
   qs.set("view", f.view);
