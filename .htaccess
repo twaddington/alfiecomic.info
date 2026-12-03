@@ -1,0 +1,6 @@
+# Images are already compressed, so don't gzip them again. no-gzip covers Apache,
+# and no-transform tells the front-end proxy to leave them alone too
+SetEnvIfNoCase Request_URI \.(?:png|webp|jpe?g|gif|ico)$ no-gzip dont-vary
+<FilesMatch "\.(?i:png|webp|jpe?g|gif|ico)$">
+  Header merge Cache-Control no-transform
+</FilesMatch>
