@@ -107,10 +107,10 @@ function thumbCard(data, page) {
   // No B&W tag here, the thumbnail already shows it
   const tags = page.mature ? [h("span", { class: "badge", title: "18+" }, "18+")] : [];
   return h("li", { class: "thumb-card" },
-    h("a", { class: "thumb-frame", href: officialUrl(page.slug), target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true" },
+    h("a", { class: "thumb-frame", href: officialUrl(page.slug), target: "_blank", rel: "noopener", tabindex: "-1", "aria-hidden": "true", draggable: "false" },
       h("picture", {},
         h("source", { srcset: `images/thumbs/${page.slug}.webp`, type: "image/webp" }),
-        h("img", { class: "thumb", src: `images/thumbs/${page.slug}.png`, alt: "", loading: "lazy", width: 120, height: 180 }))),
+        h("img", { class: "thumb", src: `images/thumbs/${page.slug}.png`, alt: "", loading: "lazy", width: 120, height: 180, draggable: "false" }))),
     h("span", { class: "label" }, officialLink(page), tags.length ? h("span", { class: "tags" }, tags) : null),
     h("span", { class: "cast" }, castList(data, page.characters)));
 }
