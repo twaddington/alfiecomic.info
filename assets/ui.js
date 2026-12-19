@@ -1,4 +1,4 @@
-import { officialUrl, pageLabel, castOf, groupScenes } from "./data.js?v=5d09462a";
+import { officialUrl, pageLabel, castOf, groupScenes } from "./data.js?v=b2f255a6";
 
 // Tiny DOM builder: h("a", {href: "#"}, "text", childNode)
 export function h(tag, attrs = {}, ...children) {

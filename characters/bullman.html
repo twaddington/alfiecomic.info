@@ -18,13 +18,13 @@
   <meta property="og:image:width" content="400">
   <meta property="og:image:height" content="400">
   <meta name="twitter:card" content="summary">
-  <link rel="stylesheet" href="assets/style.css?v=5d09462a">
-  <script type="module" src="assets/character.js?v=5d09462a"></script>
-  <link rel="modulepreload" href="assets/data.js?v=5d09462a">
-  <link rel="modulepreload" href="assets/ui.js?v=5d09462a">
-  <link rel="preload" href="data/pages.json?v=5d09462a" as="fetch" crossorigin>
-  <link rel="preload" href="data/characters.json?v=5d09462a" as="fetch" crossorigin>
-  <link rel="preload" href="data/scenes.json?v=5d09462a" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=b2f255a6">
+  <script type="module" src="assets/character.js?v=b2f255a6"></script>
+  <link rel="modulepreload" href="assets/data.js?v=b2f255a6">
+  <link rel="modulepreload" href="assets/ui.js?v=b2f255a6">
+  <link rel="preload" href="data/pages.json?v=b2f255a6" as="fetch" crossorigin>
+  <link rel="preload" href="data/characters.json?v=b2f255a6" as="fetch" crossorigin>
+  <link rel="preload" href="data/scenes.json?v=b2f255a6" as="fetch" crossorigin>
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-jouDqHQwp4CK5X08f7pt1.js"></script>
   <script>
@@ -58,7 +58,16 @@
         </div>
       </div>
       <p class="bio">A big horned man in Lucernel.</p>
-      <div id="appearances"><p class="meta">Loading…</p></div>
+      <div id="appearances">
+        <div class="skeleton" aria-hidden="true">
+          <dl class="stats">
+            <dt><span class="bone text" style="width: 8em"></span></dt><dd><span class="bone text" style="width: 10em"></span></dd>
+            <dt><span class="bone text" style="width: 5em"></span></dt><dd><span class="bone text" style="width: 80%"></span></dd>
+            <dt><span class="bone text" style="width: 7em"></span></dt><dd><span class="bone text" style="width: 60%"></span></dd>
+          </dl>
+        </div>
+        <div class="spinner" role="status"><span class="sr-only">Loading…</span></div>
+      </div>
     </div>
   </main>
   <footer class="site-footer">

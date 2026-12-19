@@ -17,13 +17,13 @@
   <meta property="og:image:width" content="1000">
   <meta property="og:image:height" content="384">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/style.css?v=5d09462a">
-  <script type="module" src="assets/home.js?v=5d09462a"></script>
-  <link rel="modulepreload" href="assets/data.js?v=5d09462a">
-  <link rel="modulepreload" href="assets/ui.js?v=5d09462a">
-  <link rel="preload" href="data/pages.json?v=5d09462a" as="fetch" crossorigin>
-  <link rel="preload" href="data/characters.json?v=5d09462a" as="fetch" crossorigin>
-  <link rel="preload" href="data/scenes.json?v=5d09462a" as="fetch" crossorigin>
+  <link rel="stylesheet" href="assets/style.css?v=b2f255a6">
+  <script type="module" src="assets/home.js?v=b2f255a6"></script>
+  <link rel="modulepreload" href="assets/data.js?v=b2f255a6">
+  <link rel="modulepreload" href="assets/ui.js?v=b2f255a6">
+  <link rel="preload" href="data/pages.json?v=b2f255a6" as="fetch" crossorigin>
+  <link rel="preload" href="data/characters.json?v=b2f255a6" as="fetch" crossorigin>
+  <link rel="preload" href="data/scenes.json?v=b2f255a6" as="fetch" crossorigin>
   <!-- Privacy-friendly analytics by Plausible -->
   <script async src="https://plausible.io/js/pa-jouDqHQwp4CK5X08f7pt1.js"></script>
   <script>
@@ -64,11 +64,63 @@
     </section>
     <section id="characters">
       <h2>Characters</h2>
-      <div id="character-root"><p class="meta">Loading…</p></div>
+      <div id="character-root">
+        <p class="sr-only">Loading…</p>
+        <div class="character-grid skeleton" aria-hidden="true">
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4.5em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 3em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+          <div class="character-card"><span><span class="portrait bone"></span></span><span class="name"><span class="bone text" style="width: 4em"></span></span><span class="meta"><span class="bone text" style="width: 5em"></span></span></div>
+        </div>
+      </div>
     </section>
     <section id="chapters">
       <h2>Chapters</h2>
-      <div id="chapter-root"><p class="meta">Loading…</p></div>
+      <div id="chapter-root">
+        <div class="chapter-list skeleton" aria-hidden="true">
+          <div class="card chapter-card">
+            <h3><span class="bone text" style="width: 7em"></span></h3>
+            <p class="meta"><span class="bone text" style="width: 5em"></span></p>
+            <p class="summary"><span class="bone text" style="width: 100%"></span><br><span class="bone text" style="width: 60%"></span></p>
+            <p><span class="bone text" style="width: 45%"></span></p>
+            <p class="actions"><span class="button small bone" style="width: 9em">&nbsp;</span><span class="pill small bone" style="width: 9em">&nbsp;</span></p>
+          </div>
+          <div class="card chapter-card">
+            <h3><span class="bone text" style="width: 7em"></span></h3>
+            <p class="meta"><span class="bone text" style="width: 5em"></span></p>
+            <p class="summary"><span class="bone text" style="width: 100%"></span><br><span class="bone text" style="width: 60%"></span></p>
+            <p><span class="bone text" style="width: 45%"></span></p>
+            <p class="actions"><span class="button small bone" style="width: 9em">&nbsp;</span><span class="pill small bone" style="width: 9em">&nbsp;</span></p>
+          </div>
+          <div class="card chapter-card">
+            <h3><span class="bone text" style="width: 7em"></span></h3>
+            <p class="meta"><span class="bone text" style="width: 5em"></span></p>
+            <p class="summary"><span class="bone text" style="width: 100%"></span><br><span class="bone text" style="width: 60%"></span></p>
+            <p><span class="bone text" style="width: 45%"></span></p>
+            <p class="actions"><span class="button small bone" style="width: 9em">&nbsp;</span><span class="pill small bone" style="width: 9em">&nbsp;</span></p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

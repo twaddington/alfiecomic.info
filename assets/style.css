@@ -185,6 +185,7 @@ select {
   object-fit: cover;
   object-position: 50% 30%;
   border-radius: var(--radius);
+  background: var(--accent-soft);
 }
 .banner figcaption { margin-top: 4px; padding: 0 var(--radius); font-size: 0.75rem; color: var(--muted); text-align: right; }
 
@@ -209,3 +210,26 @@ select {
 .to-top.visible { opacity: 1; visibility: visible; transform: none; }
 @media (hover: hover) { .to-top:hover { filter: brightness(1.1); } }
 .to-top:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Loading placeholders, shaped like the content they stand in for. Kept last so bones win over the real classes they borrow */
+.skeleton { pointer-events: none; user-select: none; }
+.skeleton .bone { background: var(--border); color: transparent; }
+/* Inline like the real portrait <img>, so it leaves the same gap underneath */
+.skeleton .portrait { display: inline-block; vertical-align: baseline; }
+/* Margins fill out exactly one line height, so the bar sits dead center in it. vertical-align: middle centers on the font's x-height instead, which runs a little low */
+.skeleton .bone.text { display: inline-block; height: 0.75em; max-width: 100%; vertical-align: top; margin-block: calc((1lh - 0.75em) / 2); border-radius: 4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: skeleton-pulse 1.6s ease-in-out infinite; }
+}
+@keyframes skeleton-pulse { 50% { opacity: 0.55; } }
+
+.spinner {
+  width: 32px; height: 32px; margin: 48px auto;
+  border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+/* Still needs to show it's working, just calmer */
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2s; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

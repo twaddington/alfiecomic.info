@@ -23,9 +23,9 @@ let cache;
 
 export function loadData() {
   cache ??= Promise.all([
-    fetchJson("data/pages.json?v=5d09462a"),
-    fetchJson("data/characters.json?v=5d09462a"),
-    fetchJson("data/scenes.json?v=5d09462a").catch(() => []),
+    fetchJson("data/pages.json?v=b2f255a6"),
+    fetchJson("data/characters.json?v=b2f255a6"),
+    fetchJson("data/scenes.json?v=b2f255a6").catch(() => []),
   ]).then(([pageData, profiles, scenes]) => buildIndex(pageData, profiles, scenes));
   return cache;
 }
