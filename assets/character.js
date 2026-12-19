@@ -1,9 +1,11 @@
-import { loadData, officialUrl, pageLabel } from "./data.js";
-import { h, portrait, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js";
+import { loadData } from "./data.js";
+import { h, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js";
 
 addBackToTop();
 
-const root = document.getElementById("profile");
+// The name, portrait and bio are already in the page. This fills in the counts, stats and appearances
+const profileEl = document.getElementById("profile");
+const root = document.getElementById("appearances");
 
 function coStars(pages, name) {
   const counts = new Map();
@@ -22,11 +24,9 @@ function render(data, profile) {
   const chapterIds = new Set(pages.map((p) => p.chapter));
   const chapters = data.chapters.filter((c) => chapterIds.has(c.id));
   const firstPage = pages[0];
-  const portraitSourcePage = profile.portrait && profile.portraitSource
-    ? data.pages.find((p) => p.slug === profile.portraitSource)
-    : null;
 
-  document.title = `${name} · Alfiecomic.info`;
+  profileEl.querySelector(".role").textContent =
+    [profile.role, `${pages.length} page${pages.length === 1 ? "" : "s"}`].filter(Boolean).join(" · ");
 
   const stats = h("dl", { class: "stats" },
     h("dt", {}, "First appearance"),
@@ -57,11 +57,12 @@ function render(data, profile) {
   matureOnly.checked = maturePages.length > 0 && qs.get("mature") === "1";
 
   function syncUrl() {
-    const next = new URLSearchParams({ c: profile.slug });
+    const next = new URLSearchParams();
     if (chapterSelect.value) next.set("ch", chapterSelect.value);
     if (viewSelect.value !== "thumbs") next.set("view", viewSelect.value);
     if (matureOnly.checked) next.set("mature", "1");
-    history.replaceState(null, "", `?${next}`);
+    // Not just "?..." since the page's <base> points at the site root
+    history.replaceState(null, "", location.pathname + (next.size ? `?${next}` : ""));
   }
 
   function renderResults() {
@@ -85,24 +86,6 @@ function render(data, profile) {
   renderResults();
 
   const sections = [
-    h("div", { class: "profile-head" },
-      portraitSourcePage
-        ? h("a", {
-            class: "portrait-link", href: officialUrl(portraitSourcePage.slug), target: "_blank", rel: "noopener",
-            title: `From ${pageLabel(portraitSourcePage)} on buttsmithy.com`,
-          },
-          portrait(profile, "large"),
-          h("span", { class: "portrait-overlay", "aria-hidden": "true" }, "View page", h("strong", {}, `${pageLabel(portraitSourcePage)} ↗`)))
-        : portrait(profile, "large"),
-      h("div", {},
-        h("h1", {}, profile.fullName || name),
-        h("p", { class: "role" }, [profile.role, `${pages.length} page${pages.length === 1 ? "" : "s"}`].filter(Boolean).join(" · ")),
-        h("p", { class: "actions" }, h("a", { class: "button", href: searchUrl({ c: name }) }, "Search pages")),
-      ),
-    ),
-    profile.bio
-      ? h("p", { class: "bio" }, profile.bio)
-      : h("p", { class: "bio empty" }, "No bio yet."),
     stats,
     pages.length ? h("div", { class: "section-head" },
       heading,
@@ -116,11 +99,7 @@ function render(data, profile) {
 }
 
 loadData().then((data) => {
-  const slug = new URLSearchParams(location.search).get("c")?.toLowerCase();
-  const profile = data.profileBySlug.get(slug);
-  if (!profile) {
-    root.replaceChildren(h("p", {}, "Character not found. ", h("a", { href: "./#characters" }, "See all characters.")));
-    return;
-  }
+  const profile = data.profileBySlug.get(profileEl.dataset.character);
+  if (!profile) throw new Error(`No profile for ${profileEl.dataset.character}`);
   render(data, profile);
 }).catch((err) => showError(root, err));

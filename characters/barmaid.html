@@ -2,11 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <base href="../">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#262320">
-  <title>Character · Alfiecomic.info</title>
-  <meta name="description" content="An unofficial fan site for Alfie, a fantasy webcomic by InCase that ran from 2014 to 2025. Search by character, chapter or scene.">
+  <title>Barmaid · Alfiecomic.info</title>
+  <meta name="description" content="A barmaid at the roadside tavern where Vera goes looking for a guide.">
+  <link rel="canonical" href="https://www.alfiecomic.info/characters/barmaid.html">
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Alfiecomic.info">
+  <meta property="og:title" content="Barmaid · Alfiecomic.info">
+  <meta property="og:description" content="A barmaid at the roadside tavern where Vera goes looking for a guide.">
+  <meta property="og:url" content="https://www.alfiecomic.info/characters/barmaid.html">
+  <meta property="og:image" content="https://www.alfiecomic.info/images/characters/barmaid.jpg">
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="400">
+  <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="assets/style.css">
   <script type="module" src="assets/character.js"></script>
   <link rel="modulepreload" href="assets/data.js">
@@ -18,15 +29,7 @@
   <script async src="https://plausible.io/js/pa-jouDqHQwp4CK5X08f7pt1.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-    plausible.init({ autoCapturePageviews: false })
-  </script>
-  <script>
-    // Plausible drops query params, so put the character in the path (character.html/alfie) to segment by it
-    (() => {
-      const c = new URLSearchParams(location.search).get("c");
-      const path = location.pathname + (c ? `/${encodeURIComponent(c.toLowerCase())}` : "");
-      plausible("pageview", { url: location.origin + path + location.search });
-    })();
+    plausible.init()
   </script>
 </head>
 <body>
@@ -42,7 +45,21 @@
     </div>
   </header>
   <main class="wrap">
-    <div id="profile"><p class="meta">Loading…</p></div>
+    <div id="profile" data-character="barmaid">
+      <div class="profile-head">
+        <a class="portrait-link" href="https://buttsmithy.com/archives/comic/p-495" target="_blank" rel="noopener" title="From p.495 on buttsmithy.com">
+          <picture><source srcset="images/characters/barmaid.webp" type="image/webp"><img class="portrait large" src="images/characters/barmaid.jpg" alt="Barmaid" width="400" height="400"></picture>
+          <span class="portrait-overlay" aria-hidden="true">View page<strong>p.495 ↗</strong></span>
+        </a>
+        <div>
+          <h1>Barmaid</h1>
+          <p class="role">Tavern barmaid</p>
+          <p class="actions"><a class="button" href="search.html?c=Barmaid">Search pages</a></p>
+        </div>
+      </div>
+      <p class="bio">A barmaid at the roadside tavern where Vera goes looking for a guide.</p>
+      <div id="appearances"><p class="meta">Loading…</p></div>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">

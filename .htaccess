@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# Old profile links were character.html?c=<slug>, send them on to the static pages
+RewriteCond %{QUERY_STRING} (?:^|&)c=([a-z0-9-]+)
+RewriteRule ^character\.html$ /characters/%1.html [R=301,L,QSD]
+RewriteRule ^character\.html$ /#characters [R=301,L,NE]

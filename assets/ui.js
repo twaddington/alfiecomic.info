@@ -25,7 +25,7 @@ export function searchUrl(params) {
 }
 
 export function characterUrl(profile) {
-  return `character.html?c=${encodeURIComponent(profile.slug)}`;
+  return `characters/${encodeURIComponent(profile.slug)}.html`;
 }
 
 export function officialLink(page, text = pageLabel(page), className = null) {
