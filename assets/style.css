@@ -175,7 +175,7 @@ select {
 .chapter-card h3 { margin: 0 0 4px; font-size: 1.25rem; }
 .chapter-card p { margin: 6px 0; }
 .chapter-card .summary { max-width: 70ch; }
-.chapter-card .actions { margin-top: 14px; }
+.chapter-card .actions { margin-top: 14px; column-gap: 12px; }
 
 .banner { margin: 0 0 8px; }
 .banner img {
