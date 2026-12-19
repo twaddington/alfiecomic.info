@@ -1,5 +1,5 @@
-import { loadData, filterPages, groupScenes, castOf } from "./data.js";
-import { h, resultList, showError, addBackToTop } from "./ui.js";
+import { loadData, filterPages, groupScenes, castOf } from "./data.js?v=5d09462a";
+import { h, resultList, showError, addBackToTop } from "./ui.js?v=5d09462a";
 
 addBackToTop();
 

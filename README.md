@@ -32,6 +32,7 @@ Then open http://localhost:8000.
 | `images/thumbs/` | Page thumbnails, PNG and WebP. |
 | `scripts/check_data.py` | Data validator. |
 | `scripts/make_character_pages.py`, `scripts/character_template.html` | Writes the profile pages and sitemap. |
+| `scripts/stamp_version.py`, `.githooks/pre-commit` | Adds a version to script, stylesheet and data URLs on every commit. |
 | `scripts/make_thumbs.py` | Makes page thumbnails from a local copy of the comic. |
 
 ## Pages
@@ -115,6 +116,16 @@ This makes a PNG and a WebP thumbnail for any page that doesn't have them yet. E
 - `--out <dir>` writes somewhere other than `images/thumbs/`.
 
 To change how much detail shows, edit `BLOCKS` at the top of the script and run it again with `--force`.
+
+## Deploying
+
+A pre-commit hook runs `scripts/stamp_version.py` and adds whatever it changes to the commit. Turn it on once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The script adds `?v=<hash>` to every script, stylesheet and data file URL, based on what's in `assets/` and `data/`. When any of them change, browsers fetch fresh copies instead of mixing a new page with old cached scripts. If nothing changed, it leaves everything as is.
 
 ## License
 

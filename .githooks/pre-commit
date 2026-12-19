@@ -1,0 +1,5 @@
+#!/bin/sh
+# Keep the ?v= stamps in step with assets/ and data/, and add any files it touched to this commit
+changed=$(python3 scripts/stamp_version.py) || exit 1
+[ -n "$changed" ] && echo "$changed" | xargs git add --
+exit 0
