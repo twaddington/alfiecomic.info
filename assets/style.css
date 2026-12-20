@@ -93,6 +93,8 @@ main.wrap > h1:first-child { margin-top: 0; }
 
 .profile-head { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
 .profile-head h1 { margin: 0; }
+/* Stack on phones so the layout doesn't flip when the page count loads and widens the role line */
+@media (max-width: 600px) { .profile-head { flex-direction: column; align-items: flex-start; } }
 /* Portrait links to the page it was cropped from */
 .portrait-link { position: relative; display: block; flex: none; border-radius: 50%; text-decoration: none; }
 .portrait-link .portrait { display: block; }

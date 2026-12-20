@@ -1,5 +1,5 @@
-import { loadData } from "./data.js?v=b2f255a6";
-import { h, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js?v=b2f255a6";
+import { loadData } from "./data.js?v=025ade35";
+import { h, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js?v=025ade35";
 
 addBackToTop();
 
@@ -70,7 +70,7 @@ function render(data, profile) {
     const shown = (matureOnly.checked ? maturePages : pages)
       .filter((p) => !chapterSelect.value || p.chapter === chapterSelect.value);
     const count = `${shown.length} page${shown.length === 1 ? "" : "s"}`;
-    heading.textContent = matureOnly.checked ? `18+ appearances (${count})` : `Appearances (${count})`;
+    heading.textContent = `Appearances (${count})`;
     if (!shown.length) {
       results.replaceChildren(h("p", { class: "meta" }, "No matching pages."));
       return;
