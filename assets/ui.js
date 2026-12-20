@@ -1,4 +1,4 @@
-import { officialUrl, pageLabel, castOf, groupScenes } from "./data.js?v=025ade35";
+import { officialUrl, pageLabel, castOf, groupScenes } from "./data.js?v=c1e0066b";
 
 // Tiny DOM builder: h("a", {href: "#"}, "text", childNode)
 export function h(tag, attrs = {}, ...children) {
@@ -139,7 +139,8 @@ export function chapterCard(data, chapter) {
     h("p", {}, h("strong", {}, "Cast: "), castList(data, castOf(data, pages))),
     h("p", { class: "actions" },
       h("a", { class: "button small", href: searchUrl({ ch: chapter.id }) }, "Search chapter"),
-      officialLink(first, "Read chapter ↗", "pill small")),
+      // Extras are scattered between chapters, so there's no single place to start reading
+      chapter.id === "x" ? null : officialLink(first, "Read chapter ↗", "pill small")),
   );
 }
 

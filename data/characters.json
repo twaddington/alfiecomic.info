@@ -70,7 +70,6 @@
   {"slug": "grasha", "name": "Grasha", "fullName": "Grasha", "role": "Green man", "bio": "One of the green men who join the caravan at the Redfort. He's big, blunt and kinder than he looks.", "portrait": "images/characters/grasha.jpg", "portraitSource": "p-1222"},
   {"slug": "nadia", "name": "Nadia", "fullName": "Nadia", "role": "Cillian's first love", "bio": "The girl Cillian loved growing up in Basilia, the city by the sea. Their paths split when he left the city.", "portrait": "images/characters/nadia.jpg", "portraitSource": "p-918"},
   {"slug": "nadine", "name": "Nadine", "fullName": "Nadine", "role": "Basilia courtesan", "bio": "Nadia's mother, a courtesan in Basilia.", "portrait": "images/characters/nadine.jpg", "portraitSource": "p-897"},
-  {"slug": "barmaid", "name": "Barmaid", "fullName": "Barmaid", "role": "Tavern barmaid", "bio": "A barmaid at the roadside tavern where Vera goes looking for a guide.", "portrait": "images/characters/barmaid.jpg", "portraitSource": "p-495"},
   {"slug": "tallfie", "name": "Tallfie", "fullName": "Tallfie", "role": "Actress", "bio": "A tall actress who portrays Alfie in the play about the caravan.", "portrait": "images/characters/tallfie.jpg", "portraitSource": "p-980"},
   {
     "slug": "rug",
@@ -91,12 +90,12 @@
     "portraitSource": "p-1115"
   },
   {
-    "slug": "gunder",
-    "name": "Gunder",
-    "fullName": "Gunder",
+    "slug": "glinder",
+    "name": "Glinder",
+    "fullName": "Glinder",
     "role": "Goblin elder",
     "bio": "A goblin elder who calls herself the master of trade. She bickers constantly with Rug.",
-    "portrait": "images/characters/gunder.jpg",
+    "portrait": "images/characters/glinder.jpg",
     "portraitSource": "p-1164"
   },
   {
@@ -134,5 +133,14 @@
     "bio": "A stern older woman in the human caravan who's quick to call out anyone she thinks is indecent.",
     "portrait": "images/characters/darby.jpg",
     "portraitSource": "p-950"
+  },
+  {
+    "slug": "tanya",
+    "name": "Tanya",
+    "fullName": "Tanya",
+    "role": "",
+    "bio": "",
+    "portrait": "images/characters/tanya.jpg",
+    "portraitSource": "p-1167"
   }
 ]

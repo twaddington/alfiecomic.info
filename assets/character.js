@@ -1,5 +1,5 @@
-import { loadData } from "./data.js?v=025ade35";
-import { h, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js?v=025ade35";
+import { loadData } from "./data.js?v=c1e0066b";
+import { h, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js?v=c1e0066b";
 
 addBackToTop();
 
@@ -54,7 +54,7 @@ function render(data, profile) {
   const qs = new URLSearchParams(location.search);
   if (["thumbs", "pages", "scenes"].includes(qs.get("view"))) viewSelect.value = qs.get("view");
   if (chapters.some((c) => c.id === qs.get("ch"))) chapterSelect.value = qs.get("ch");
-  matureOnly.checked = maturePages.length > 0 && qs.get("mature") === "1";
+  matureOnly.checked = qs.get("mature") === "1";
 
   function syncUrl() {
     const next = new URLSearchParams();
@@ -92,7 +92,7 @@ function render(data, profile) {
       h("div", { class: "filters" },
         chapters.length > 1 ? h("label", {}, "Chapter ", chapterSelect) : null,
         h("label", {}, "Show ", viewSelect),
-        maturePages.length ? h("label", {}, matureOnly, "18+ only") : null)) : null,
+        h("label", {}, matureOnly, "18+ only"))) : null,
     pages.length ? results : null,
   ];
   root.replaceChildren(...sections.filter(Boolean));
