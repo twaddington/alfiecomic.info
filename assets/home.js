@@ -1,5 +1,5 @@
-import { loadData } from "./data.js?v=c1e0066b";
-import { characterGrid, chapterList, showError, addBackToTop } from "./ui.js?v=c1e0066b";
+import { loadData } from "./data.js?v=356e799d";
+import { characterGrid, chapterList, showError, addBackToTop } from "./ui.js?v=356e799d";
 
 addBackToTop();
 

@@ -1,5 +1,5 @@
-import { loadData } from "./data.js?v=c1e0066b";
-import { h, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js?v=c1e0066b";
+import { loadData } from "./data.js?v=356e799d";
+import { h, officialLink, characterLink, searchUrl, resultList, showError, addBackToTop } from "./ui.js?v=356e799d";
 
 addBackToTop();
 
